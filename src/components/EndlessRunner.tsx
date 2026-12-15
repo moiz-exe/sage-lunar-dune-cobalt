@@ -22,6 +22,7 @@ export function EndlessRunner() {
   const [muted, setMuted] = useState(false);
   const [hint, setHint] = useState(false);
   const [runs, setRuns] = useState(0);
+  const [graphicsError, setGraphicsError] = useState(false);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -42,9 +43,14 @@ export function EndlessRunner() {
         setHeat(s.heat);
         setMuted(s.muted);
       };
-      runner = new Runner({ canvas, root, onChange: apply });
-      gameRef.current = runner;
-      if (pending.start) runner.start();
+      try {
+        runner = new Runner({ canvas, root, onChange: apply });
+        gameRef.current = runner;
+        if (pending.start) runner.start();
+      } catch (error) {
+        console.error("[Endless Runner] Unable to initialize WebGL:", error);
+        setGraphicsError(true);
+      }
     });
     const queued = (root as HTMLElement & { __queueStart?: () => void });
     queued.__queueStart = () => {
@@ -93,6 +99,12 @@ export function EndlessRunner() {
       className="game"
       style={{ ["--heat" as string]: String(heat) }}
     >
+      {graphicsError ? (
+        <div className="graphics-error" role="alert">
+          <h1>3D graphics unavailable</h1>
+          <p>This browser or device could not start WebGL. Try enabling hardware acceleration or opening the game in a supported browser.</p>
+        </div>
+      ) : null}
       <canvas
         ref={canvasRef}
         className="game-canvas"
