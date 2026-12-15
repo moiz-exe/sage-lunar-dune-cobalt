@@ -1,0 +1,104 @@
+name: Package and publish Endless Runner release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: "Release tag (for example v1.0.0)"
+        required: true
+        type: string
+      prerelease:
+        description: "Mark this release as a prerelease"
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.event_name == 'workflow_dispatch' && inputs.tag_name || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  package-and-release:
+    runs-on: ubuntu-latest
+    env:
+      RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag_name || github.ref_name }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Validate release tag
+        run: |
+          if [[ ! "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]]; then
+            echo "Use a semantic version tag such as v1.0.0."
+            exit 1
+          fi
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build the original game as a static web app
+        run: npm run build:pages
+
+      - name: Verify static output
+        run: node scripts/verify-pages-output.mjs
+
+      - name: Create distributable web ZIP and checksum
+        run: |
+          set -euo pipefail
+          VERSION="${RELEASE_TAG#v}"
+          ARCHIVE="endless-runner-web-${VERSION}.zip"
+          mkdir -p release-package
+          cp -R .output/public/. release-package/
+          cat > release-package/README.txt <<'EOF'
+          ENDLESS RUNNER — WEB BUILD
+
+          This is the complete static browser build of Endless Runner.
+          No installer or development server is required.
+
+          QUICK START
+          1. Extract this ZIP archive.
+          2. Upload the extracted files to any static web host.
+          3. Open the deployed site's index.html through that host.
+
+          For local testing, run a static HTTP server from this folder
+          (for example: npx serve .). Do not open index.html as a file:// URL.
+
+          CONTROLS
+          Start: Space, Enter, or Up Arrow
+          Jump: Space, Up Arrow, or W
+          Slide: Down Arrow or S
+          Restart: Enter, Space, or R
+          Mute: M
+
+          This release preserves the original Three.js game.
+          EOF
+          (cd release-package && zip -qr "../$ARCHIVE" .)
+          sha256sum "$ARCHIVE" > "$ARCHIVE.sha256"
+          echo "archive=$ARCHIVE" >> "$GITHUB_OUTPUT"
+        id: package
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.RELEASE_TAG }}
+          target_commitish: ${{ github.sha }}
+          name: Endless Runner ${{ env.RELEASE_TAG }}
+          generate_release_notes: true
+          prerelease: ${{ github.event_name == 'workflow_dispatch' && inputs.prerelease || false }}
+          files: |
+            ${{ steps.package.outputs.archive }}
+            ${{ steps.package.outputs.archive }}.sha256
