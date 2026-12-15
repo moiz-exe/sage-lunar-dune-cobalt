@@ -36,10 +36,11 @@ Every push to `main` automatically builds and deploys the game through GitHub Ac
 
 The Pages build:
 
-1. Installs the exact dependencies from `package-lock.json`.
-2. Builds the existing TanStack Start application with the GitHub Pages base path.
-3. Prerenders the game as static files using the Nitro GitHub Pages preset.
-4. Publishes `.output/public` with GitHub Pages.
+1. Installs the project dependencies from `package-lock.json`.
+2. Installs a pinned Nitro v3 nightly containing the upstream fix for static-preset builds.
+3. Builds the existing TanStack Start application with the GitHub Pages repository base path.
+4. Prerenders the game and verifies generated asset paths.
+5. Publishes `.output/public` with GitHub Pages.
 
 ### Enable Pages once
 
@@ -79,7 +80,7 @@ The static site is written to `.output/public`.
 - Vite
 - Three.js
 - Tailwind CSS v4
-- Nitro static GitHub Pages preset
+- Nitro GitHub Pages static preset (with the upstream static-build fix)
 
 ## Project structure
 
