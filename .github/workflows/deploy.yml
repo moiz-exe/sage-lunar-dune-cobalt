@@ -36,30 +36,8 @@ jobs:
       - name: Build the original game for GitHub Pages
         run: npm run build:pages
 
-      - name: Verify static game output and repository asset paths
-        run: |
-          test -s .output/public/index.html
-          node --input-type=module <<'NODE'
-          import { readFileSync, readdirSync } from "node:fs";
-          const html = readFileSync(".output/public/index.html", "utf8");
-          const base = "/sage-lunar-dune-cobalt/";
-          // Nitro may emit relative asset URLs, so the repository base is not
-          // required to appear in index.html itself. Confirm it is compiled
-          // into the client bundle (where the router reads BASE_URL).
-          const assets = readdirSync(".output/public/assets");
-          const clientCode = assets
-            .filter((name) => name.endsWith(".js"))
-            .map((name) => readFileSync(`.output/public/assets/${name}`, "utf8"))
-            .join("\\n");
-          if (!clientCode.includes(base)) {
-            throw new Error("The client bundle does not contain the GitHub Pages repository base path.");
-          }
-          if (/(?:src|href)="\\/(?:_build|assets)\\//.test(html)) {
-            throw new Error("A generated asset URL points to the domain root instead of the repository base path.");
-          }
-          console.log("Verified GitHub Pages router base path and static asset URLs.");
-          NODE
-          touch .output/public/.nojekyll
+      - name: Verify generated static site
+        run: node scripts/verify-pages-output.mjs
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
