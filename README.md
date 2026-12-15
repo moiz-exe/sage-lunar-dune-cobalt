@@ -1,12 +1,20 @@
 # Endless Runner
 
-A browser-based 3D endless runner set in a sunlit sandstone canyon. Jump over hazards, slide beneath stone arches, build score combos, and try to beat your personal best.
+A browser-based 3D endless runner set in a sunlit sandstone canyon. Jump over hazards, slide beneath stone arches, collect coins, build score combos, and beat your personal best.
 
-**Play on GitHub Pages:** https://moiz-exe.github.io/sage-lunar-dune-cobalt/
+<p align="center">
+  <strong>Play the original game:</strong><br />
+  <a href="https://moiz-exe.github.io/sage-lunar-dune-cobalt/">Endless Runner on GitHub Pages</a>
+</p>
 
-## The game
+<p align="center">
+  <a href="https://github.com/moiz-exe/sage-lunar-dune-cobalt/actions/workflows/deploy.yml"><img alt="GitHub Pages deployment" src="https://github.com/moiz-exe/sage-lunar-dune-cobalt/actions/workflows/deploy.yml/badge.svg" /></a>
+  <a href="https://github.com/moiz-exe/sage-lunar-dune-cobalt/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/moiz-exe/sage-lunar-dune-cobalt?display_name=tag" /></a>
+</p>
 
-This Pages deployment is built from the same game source used by the main application. It uses the existing React interface, Three.js game engine, canyon environment, character, obstacle logic, sound, score system, and original artwork. GitHub Pages receives a static production build; the gameplay itself runs in the browser.
+## About the game
+
+This repository contains the original Endless Runner game. The GitHub Pages site and downloadable web ZIP are built from the same source code used by the main application.
 
 ### Features
 
@@ -20,6 +28,14 @@ This Pages deployment is built from the same game source used by the main applic
 - Personal best and mute preference saved in browser local storage
 - Responsive full-screen layout
 
+## Play and download
+
+- **Play online:** https://moiz-exe.github.io/sage-lunar-dune-cobalt/
+- **Download:** Open [GitHub Releases](https://github.com/moiz-exe/sage-lunar-dune-cobalt/releases) and download the `endless-runner-web-*.zip` asset.
+- **Web package:** Extract the ZIP and upload its contents to a static web host. For local testing, serve the extracted folder over HTTP (for example, `npx serve .`). Do not open the page using a `file://` URL.
+
+The web ZIP is a static browser build; it is not an npm library or a Windows installer.
+
 ## Controls
 
 | Action | Keyboard | Touch |
@@ -30,29 +46,6 @@ This Pages deployment is built from the same game source used by the main applic
 | Restart after a run | `Enter`, `Space`, or `R` | Tap **Run again** |
 | Mute / unmute | `M` or the sound button | Tap the sound button |
 
-## GitHub Pages deployment
-
-Every push to `main` automatically builds and deploys the game through GitHub Actions.
-
-The Pages build:
-
-1. Installs the project dependencies from `package-lock.json`.
-2. Installs a pinned Nitro v3 nightly containing the upstream fix for static-preset builds.
-3. Builds the existing TanStack Start application with the GitHub Pages repository base path.
-4. Prerenders the game and verifies generated asset paths.
-5. Publishes `.output/public` with GitHub Pages.
-
-### Enable Pages once
-
-1. Open this repository's **Settings → Pages**.
-2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
-3. Push a commit to `main`, or manually run **Build and deploy Endless Runner to GitHub Pages** from the **Actions** tab.
-4. Wait for both the build and deploy jobs to finish successfully.
-
-The published site is:
-
-https://moiz-exe.github.io/sage-lunar-dune-cobalt/
-
 ## Run locally
 
 Use Node.js 22 or newer.
@@ -62,25 +55,56 @@ npm ci
 npm run dev
 ```
 
-Open the local development preview shown by Vite.
+Open the local development URL shown by Vite.
 
-To create the same static output used by GitHub Pages:
+## Build
+
+### Standard application build
+
+```bash
+npm run build
+```
+
+This remains the existing Vercel/Nitro build. The Vercel deployment configuration and server middleware are kept separate from the static GitHub Pages build.
+
+### GitHub Pages / distributable web build
 
 ```bash
 npm run build:pages
+node scripts/verify-pages-output.mjs
 ```
 
-The static site is written to `.output/public`.
+The static site is written to `.output/public`. The Pages workflow deploys this directory; the release workflow packages the same directory into a downloadable ZIP.
+
+## Releases
+
+Releases can be created in either of these ways:
+
+1. **Automatic:** push a semantic version tag such as `v1.0.0`. GitHub Actions builds the web package and creates a GitHub Release with the ZIP and SHA-256 checksum attached.
+2. **Manual:** open **Actions → Package and publish Endless Runner release → Run workflow**, enter a tag such as `v1.0.0`, and choose whether it is a prerelease.
+
+Each release includes:
+- `endless-runner-web-X.Y.Z.zip` — complete static game package
+- `endless-runner-web-X.Y.Z.zip.sha256` — checksum for integrity verification
+
+See [CHANGELOG.md](CHANGELOG.md) for release history and [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidance.
+
+## GitHub Pages deployment
+
+Every push to `main` automatically builds and deploys the game through GitHub Actions.
+
+To enable it, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. Then check the [Pages workflow](https://github.com/moiz-exe/sage-lunar-dune-cobalt/actions/workflows/deploy.yml).
+
+The Pages build uses the repository base path `/sage-lunar-dune-cobalt/` and publishes `.output/public`. A dedicated verification script checks the generated HTML references and confirms that local static assets exist before deployment.
 
 ## Tech stack
 
-- React 19
-- TypeScript
+- React 19 and TypeScript
 - TanStack Start and TanStack Router
 - Vite
 - Three.js
 - Tailwind CSS v4
-- Nitro GitHub Pages static preset (with the upstream static-build fix)
+- Nitro static preset for GitHub Pages
 
 ## Project structure
 
@@ -88,9 +112,11 @@ The static site is written to `.output/public`.
 .
 ├── .github/
 │   └── workflows/
-│       └── deploy.yml       # GitHub Pages build and deployment
+│       ├── deploy.yml       # GitHub Pages deployment
+│       └── release.yml      # Web ZIP packaging and GitHub Releases
 ├── public/                  # Public icons and static assets
 ├── scripts/                 # Build helpers and platform integrations
+│   └── verify-pages-output.mjs
 ├── server/                  # Existing server middleware for Vercel
 ├── src/
 │   ├── assets/              # Game artwork
@@ -104,8 +130,9 @@ The static site is written to `.output/public`.
 │   │   └── index.tsx
 │   ├── router.tsx
 │   └── styles.css
+├── CHANGELOG.md
+├── CONTRIBUTING.md
 ├── package.json
-├── package-lock.json
 └── vite.config.ts
 ```
 
@@ -113,7 +140,7 @@ The static site is written to `.output/public`.
 
 - **GitHub Pages** serves the static game build. It does not run server-side APIs, database services, or server-backed authentication.
 - The game stores personal bests and mute preference in the current browser using local storage. These values are device/browser-specific and are not synced between devices.
-- The existing Vercel/Nitro build remains available through `npm run build`. The GitHub Pages workflow uses the separate `npm run build:pages` command and does not replace the Vercel deployment configuration.
+- The existing Vercel/Nitro build remains available through `npm run build`. The Pages and release workflows use `npm run build:pages` and do not replace the Vercel deployment configuration.
 
 ---
 
