@@ -187,9 +187,9 @@ export default defineConfig(({ command, isPreview }) => ({
       ? [
           nitro({
             preset: isGitHubPages ? "github_pages" : "vercel",
-            // Auto-registers server/middleware/* (the PWA install page + manifest + head-tag middleware).
-            // Nitro v3 defaults serverDir to false, so removing this silently unwires /?install=1 on deploys.
-            serverDir: "./server",
+            // GitHub Pages is a static export and cannot run server middleware.
+            // Keep the middleware wired for the existing Vercel deployment.
+            serverDir: isGitHubPages ? false : "./server",
           }),
         ]
       : []),
