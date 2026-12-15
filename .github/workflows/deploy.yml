@@ -40,16 +40,24 @@ jobs:
         run: |
           test -s .output/public/index.html
           node --input-type=module <<'NODE'
-          import { readFileSync } from "node:fs";
+          import { readFileSync, readdirSync } from "node:fs";
           const html = readFileSync(".output/public/index.html", "utf8");
           const base = "/sage-lunar-dune-cobalt/";
-          if (!html.includes(base)) {
-            throw new Error("The prerendered HTML does not contain the GitHub Pages repository base path.");
+          // Nitro may emit relative asset URLs, so the repository base is not
+          // required to appear in index.html itself. Confirm it is compiled
+          // into the client bundle (where the router reads BASE_URL).
+          const assets = readdirSync(".output/public/assets");
+          const clientCode = assets
+            .filter((name) => name.endsWith(".js"))
+            .map((name) => readFileSync(`.output/public/assets/${name}`, "utf8"))
+            .join("\\n");
+          if (!clientCode.includes(base)) {
+            throw new Error("The client bundle does not contain the GitHub Pages repository base path.");
           }
-          if (/(?:src|href)="\/(?:_build|assets)\//.test(html)) {
+          if (/(?:src|href)="\\/(?:_build|assets)\\//.test(html)) {
             throw new Error("A generated asset URL points to the domain root instead of the repository base path.");
           }
-          console.log("Verified GitHub Pages base path in prerendered HTML.");
+          console.log("Verified GitHub Pages router base path and static asset URLs.");
           NODE
           touch .output/public/.nojekyll
 
