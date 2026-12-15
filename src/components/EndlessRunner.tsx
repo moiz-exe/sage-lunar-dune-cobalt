@@ -51,6 +51,9 @@ export function EndlessRunner() {
         console.error("[Endless Runner] Unable to initialize WebGL:", error);
         setGraphicsError(true);
       }
+    }).catch((error: unknown) => {
+      console.error("[Endless Runner] Unable to load the game engine:", error);
+      setGraphicsError(true);
     });
     const queued = (root as HTMLElement & { __queueStart?: () => void });
     queued.__queueStart = () => {
