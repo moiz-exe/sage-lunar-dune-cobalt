@@ -142,10 +142,14 @@ function authPopupPlugin(): Plugin {
   };
 }
 
+const isGitHubPages = process.env.GITHUB_PAGES === "true";
+const pagesBase = "/sage-lunar-dune-cobalt/";
+
 // `0.0.0.0:8080` is the live-preview contract — don't change host/port.
-// The dev server starts once `src/router.tsx` and `src/routes/` exist — see
-// AGENTS.md § "First scaffold".
+// The GitHub Pages build is a separate static export; the normal build remains
+// the existing Vercel/Nitro deployment.
 export default defineConfig(({ command, isPreview }) => ({
+  base: isGitHubPages ? pagesBase : "/",
   server: {
     host: "0.0.0.0",
     port: 8080,
@@ -166,14 +170,25 @@ export default defineConfig(({ command, isPreview }) => ({
     // PWA head + ?install=1 tutorial page; runs before Start/Nitro.
     grokPwaPlugin(),
     tailwindcss(),
-    tanstackStart(),
+    tanstackStart({
+      ...(isGitHubPages
+        ? {
+            prerender: {
+              enabled: true,
+              autoSubfolderIndex: true,
+              autoStaticPathsDiscovery: true,
+              crawlLinks: false,
+              failOnError: true,
+            },
+          }
+        : {}),
+    }),
     ...(command === "build" || isPreview
       ? [
           nitro({
-            preset: "vercel",
-            // Auto-registers server/middleware/* (the PWA install page +
-            // manifest + head-tag middleware). Nitro v3 defaults serverDir to
-            // false, so removing this silently unwires /?install=1 on deploys.
+            preset: isGitHubPages ? "github_pages" : "vercel",
+            // Auto-registers server/middleware/* (the PWA install page + manifest + head-tag middleware).
+            // Nitro v3 defaults serverDir to false, so removing this silently unwires /?install=1 on deploys.
             serverDir: "./server",
           }),
         ]
