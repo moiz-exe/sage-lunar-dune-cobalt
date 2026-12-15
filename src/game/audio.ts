@@ -25,6 +25,19 @@ export class RunnerAudio {
     this.applyMute();
   }
 
+  destroy() {
+    const ctx = this.ctx;
+    this.ctx = null;
+    this.master = null;
+    this.sfx = null;
+    this.windGain = null;
+    if (ctx && ctx.state !== "closed") {
+      void ctx.close().catch(() => {
+        // The browser may already have closed the context during page teardown.
+      });
+    }
+  }
+
   toggleMute() {
     this.muted = !this.muted;
     this.applyMute();
