@@ -187,6 +187,7 @@ export default defineConfig(({ command, isPreview }) => ({
       ? [
           nitro({
             preset: isGitHubPages ? "github_pages" : "vercel",
+            ...(isGitHubPages ? { baseURL: pagesBase } : {}),
             // GitHub Pages is a static export and cannot run server middleware.
             // Keep the middleware wired for the existing Vercel deployment.
             serverDir: isGitHubPages ? false : "./server",
