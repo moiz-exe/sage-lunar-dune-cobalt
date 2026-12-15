@@ -167,8 +167,8 @@ export default defineConfig(({ command, isPreview }) => ({
     authPopupPlugin(),
     // Dev-only /__app-env, read by scripts/check-auth-invariant.mjs.
     appEnvPlugin(),
-    // PWA head + ?install=1 tutorial page; runs before Start/Nitro.
-    grokPwaPlugin(),
+    // The platform PWA middleware is retained for Vercel; Pages is a static export.
+    ...(!isGitHubPages ? [grokPwaPlugin()] : []),
     tailwindcss(),
     tanstackStart({
       ...(isGitHubPages
