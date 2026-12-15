@@ -130,6 +130,7 @@ export class Runner {
   private baseY = 0;
   private floaters = 0;
   private sentKey = "";
+  private lastEmitAt = 0;
 
   private player = {
     y: 0.95,
@@ -333,6 +334,7 @@ export class Runner {
     this.groundMat.dispose();
     for (const m of this.wallMats) m.dispose();
     this.renderer.dispose();
+    this.audio.destroy();
   }
 
   private onVisible = () => {
@@ -685,7 +687,16 @@ export class Runner {
   private emit(force: boolean) {
     const snap = this.snapshot();
     const key = `${snap.phase}|${snap.score}|${snap.mult}|${snap.high}|${snap.newBest}|${snap.muted}|${snap.bestStreak}`;
-    if (!force && key === this.sentKey) return;
+    if (!force) {
+      if (key === this.sentKey) return;
+      const now = performance.now();
+      // The game simulates at display refresh rate; React HUD updates only
+      // need a modest cadence while the score is changing continuously.
+      if (now - this.lastEmitAt < 80) return;
+      this.lastEmitAt = now;
+    } else {
+      this.lastEmitAt = performance.now();
+    }
     this.sentKey = key;
     this.onChange(snap);
   }
