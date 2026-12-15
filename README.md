@@ -1,78 +1,119 @@
-# NEON RUSH — 3D Endless Runner
+# Endless Runner
 
-A neon-themed, browser-based 3D endless runner built with **Three.js** and vanilla JavaScript. Switch lanes, jump over blocks, slide under barriers, collect coins, and see how long you can survive.
+A browser-based 3D endless runner set in a sunlit sandstone canyon. Jump over hazards, slide beneath stone arches, build score combos, and try to beat your personal best.
 
-## Play
+**Play on GitHub Pages:** https://moiz-exe.github.io/sage-lunar-dune-cobalt/
 
-**Live game:** https://moiz-exe.github.io/sage-lunar-dune-cobalt/
+## The game
 
-## Features
+This Pages deployment is built from the same game source used by the main application. It uses the existing React interface, Three.js game engine, canyon environment, character, obstacle logic, sound, score system, and original artwork. GitHub Pages receives a static production build; the gameplay itself runs in the browser.
 
-- Real-time 3D scene rendered with Three.js
-- Three-lane endless runner gameplay
-- Lane switching, jumping, and sliding
-- Obstacles and collectible coin trails
-- Increasing difficulty as the run continues
-- Live score, coin counter, and saved best score
-- Keyboard and mobile touch controls
-- Responsive start and game-over screens
-- No build step or package installation required
+### Features
+
+- Real-time 3D canyon rendered with Three.js
+- Endless obstacle patterns and increasing run speed
+- Jump and slide actions with responsive timing
+- Logs, rocks, cacti, stone arches, and collectible coins
+- Score, best score, streaks, and combo multiplier
+- Sound effects with a mute control
+- Keyboard, pointer, and mobile touch controls
+- Personal best and mute preference saved in browser local storage
+- Responsive full-screen layout
 
 ## Controls
 
-| Action | Keyboard | Mobile |
+| Action | Keyboard | Touch |
 |---|---|---|
-| Move left | `←` or `A` | Left arrow |
-| Move right | `→` or `D` | Right arrow |
-| Jump | `↑`, `W`, or `Space` | Up arrow |
-| Slide | `↓` or `S` | — |
-| Restart after game over | `Enter` or on-screen button | Run Again |
+| Start | `Space`, `Enter`, or `↑` | Tap the start prompt |
+| Jump | `Space`, `↑`, or `W` | Tap the game area or use **Jump** |
+| Slide | `↓` or `S` | Swipe down or use **Slide** |
+| Restart after a run | `Enter`, `Space`, or `R` | Tap **Run again** |
+| Mute / unmute | `M` or the sound button | Tap the sound button |
+
+## GitHub Pages deployment
+
+Every push to `main` automatically builds and deploys the game through GitHub Actions.
+
+The Pages build:
+
+1. Installs the exact dependencies from `package-lock.json`.
+2. Builds the existing TanStack Start application with the GitHub Pages base path.
+3. Prerenders the game as static files using the Nitro GitHub Pages preset.
+4. Publishes `.output/public` with GitHub Pages.
+
+### Enable Pages once
+
+1. Open this repository's **Settings → Pages**.
+2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+3. Push a commit to `main`, or manually run **Build and deploy Endless Runner to GitHub Pages** from the **Actions** tab.
+4. Wait for both the build and deploy jobs to finish successfully.
+
+The published site is:
+
+https://moiz-exe.github.io/sage-lunar-dune-cobalt/
 
 ## Run locally
 
-Because the game uses JavaScript modules, open it through a local web server rather than directly as a `file://` URL.
-
-For example, with Python installed:
+Use Node.js 22 or newer.
 
 ```bash
-python -m http.server 8000
+npm ci
+npm run dev
 ```
 
-Then visit http://localhost:8000.
+Open the local development preview shown by Vite.
 
-## Deploy with GitHub Pages
+To create the same static output used by GitHub Pages:
 
-This repository includes a GitHub Actions workflow that publishes the root folder to GitHub Pages whenever code is pushed to `main`.
+```bash
+npm run build:pages
+```
 
-1. Open **Settings → Pages** in this repository.
-2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
-3. Push to `main` (or manually run the workflow from the Actions tab).
-4. Once the workflow completes successfully, visit the live game URL above.
+The static site is written to `.output/public`.
 
 ## Tech stack
 
-- HTML5
-- CSS3
-- JavaScript ES modules
-- [Three.js](https://threejs.org/) 0.160.0 (loaded from jsDelivr CDN)
+- React 19
+- TypeScript
+- TanStack Start and TanStack Router
+- Vite
+- Three.js
+- Tailwind CSS v4
+- Nitro static GitHub Pages preset
 
 ## Project structure
 
-```
+```text
 .
-├── index.html
-├── README.md
-└── .github/
-    └── workflows/
-        └── deploy.yml
+├── .github/
+│   └── workflows/
+│       └── deploy.yml       # GitHub Pages build and deployment
+├── public/                  # Public icons and static assets
+├── scripts/                 # Build helpers and platform integrations
+├── server/                  # Existing server middleware for Vercel
+├── src/
+│   ├── assets/              # Game artwork
+│   ├── components/
+│   │   └── EndlessRunner.tsx
+│   ├── game/
+│   │   ├── audio.ts
+│   │   └── engine.ts        # Three.js gameplay engine
+│   ├── routes/
+│   │   ├── __root.tsx
+│   │   └── index.tsx
+│   ├── router.tsx
+│   └── styles.css
+├── package.json
+├── package-lock.json
+└── vite.config.ts
 ```
 
-## Notes
+## Hosting notes
 
-- An internet connection is required to load Three.js from the CDN and the optional Google Fonts.
-- Best score is stored in the browser's local storage on the device being used.
-- This is an original starter game project. You can customize the player, environment, obstacle patterns, sounds, and difficulty.
+- **GitHub Pages** serves the static game build. It does not run server-side APIs, database services, or server-backed authentication.
+- The game stores personal bests and mute preference in the current browser using local storage. These values are device/browser-specific and are not synced between devices.
+- The existing Vercel/Nitro build remains available through `npm run build`. The GitHub Pages workflow uses the separate `npm run build:pages` command and does not replace the Vercel deployment configuration.
 
 ---
 
-Made with ⚡ for the open road.
+Built with Three.js and a little canyon dust.
