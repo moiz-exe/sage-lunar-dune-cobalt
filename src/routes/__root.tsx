@@ -4,6 +4,8 @@ import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import appCss from "../styles.css?url";
 
 const APP_NAME = "Endless Runner";
+const APP_BASE = import.meta.env.BASE_URL;
+const IS_GITHUB_PAGES = import.meta.env.VITE_GITHUB_PAGES === "true";
 
 export const Route = createRootRoute({
   head: () => ({
@@ -15,10 +17,12 @@ export const Route = createRootRoute({
       { name: "theme-color", content: "#6EAFDC" },
     ],
     links: [
-      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+      { rel: "icon", type: "image/svg+xml", href: `${APP_BASE}favicon.svg` },
       { rel: "stylesheet", href: appCss },
-      { rel: "manifest", href: "/__grok/manifest.webmanifest" },
-      { rel: "apple-touch-icon", href: "/__grok/icon-180.png" },
+      ...(!IS_GITHUB_PAGES
+        ? [{ rel: "manifest", href: "/__grok/manifest.webmanifest" }]
+        : []),
+      { rel: "apple-touch-icon", href: `${APP_BASE}__grok/icon-180.png` },
     ],
   }),
   component: () => (
