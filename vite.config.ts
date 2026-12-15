@@ -170,19 +170,10 @@ export default defineConfig(({ command, isPreview }) => ({
     // Keep the PWA plugin in both builds: the existing server middleware uses its virtual OG identity module.
     grokPwaPlugin(),
     tailwindcss(),
-    tanstackStart({
-      ...(isGitHubPages
-        ? {
-            prerender: {
-              enabled: true,
-              autoSubfolderIndex: true,
-              autoStaticPathsDiscovery: true,
-              crawlLinks: false,
-              failOnError: true,
-            },
-          }
-        : {}),
-    }),
+    // Nitro's GitHub Pages preset already prerenders the route successfully.
+    // Avoid a second TanStack prerender pass, which requests the Vite base path
+    // as a server route and gets a 404 under the repository subpath.
+    tanstackStart(),
     ...(command === "build" || isPreview
       ? [
           nitro({
