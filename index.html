@@ -40,7 +40,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
 const $ = id => document.getElementById(id);
 const canvas = $('view'), root = $('game');
 let renderer, scene, camera, clock, player, playerRig, playerShadow;
-let phase='title', score=0, best=0, coins=0, combo=1, topCombo=1, speed=13, distance=0, spawnTimer=1.2, jumpY=0, jumpV=0, slideT=0, muted=false, soundCtx=null, lastFrame=0, elapsed=0;
+let phase='title', score=0, best=0, coins=0, bonus=0, combo=1, topCombo=1, speed=13, distance=0, spawnTimer=1.2, jumpY=0, jumpV=0, slideT=0, muted=false, soundCtx=null, lastFrame=0, elapsed=0;
 let obstacles=[], decor=[], dust=[], roadSegments=[], raf=0, hitFlash=0, toastTimer=0;
 const SAVE='canyon-rush-rebuild-v1', BASE=13, MAX=29, GRAVITY=25, JUMP=10.3, SLIDE=.72, PLAYER_Z=3.2;
 const mat=(color,rough=.85,metal=0)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});
@@ -104,19 +104,19 @@ function beep(freq=440,dur=.08,type='sine',gain=.035){if(muted)return;try{soundC
 function showToast(text){$('toast').textContent=text;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),850)}
 function setPhase(p){phase=p;root.classList.toggle('playing',p==='playing')}
 function startRun(){if(phase==='playing')return;resetRun();setPhase('playing');$('titleScreen').classList.add('hidden');$('overScreen').classList.add('hidden');$('pauseScreen').classList.add('hidden');clock.getDelta();beep(520,.12,'triangle');}
-function resetRun(){for(const o of obstacles)scene.remove(o.obj);obstacles=[];for(const p of dust)scene.remove(p.obj);dust=[];score=0;coins=0;combo=1;topCombo=1;speed=BASE;distance=0;spawnTimer=1.05;jumpY=0;jumpV=0;slideT=0;elapsed=0;player.position.set(0,0,0);player.scale.set(1,1,1);playerRig.position.y=0;playerShadow.material.opacity=.25;$('score').textContent=fmt(0);$('combo').classList.remove('on')}
+function resetRun(){for(const o of obstacles)scene.remove(o.obj);obstacles=[];for(const p of dust)scene.remove(p.obj);dust=[];score=0;coins=0;bonus=0;combo=1;topCombo=1;speed=BASE;distance=0;spawnTimer=1.05;jumpY=0;jumpV=0;slideT=0;elapsed=0;player.position.set(0,0,0);player.scale.set(1,1,1);playerRig.position.y=0;playerShadow.material.opacity=.25;$('score').textContent=fmt(0);$('combo').classList.remove('on')}
 function pause(){if(phase!=='playing')return;setPhase('paused');$('pauseScreen').classList.remove('hidden');}
 function resume(){if(phase!=='paused')return;setPhase('playing');$('pauseScreen').classList.add('hidden');clock.getDelta()}
 function gameOver(){setPhase('over');beep(130,.32,'sawtooth',.045);if(score>best){best=score;try{localStorage.setItem(SAVE,String(best))}catch{}}
  $('best').textContent=fmt(best);$('finalScore').textContent=fmt(score);$('finalBest').textContent=fmt(best);$('finalCoins').textContent=coins;$('finalCombo').textContent='×'+topCombo;$('overEyebrow').textContent=score>=best?'Personal best achieved':'The canyon wins this time';$('resultMessage').textContent=score>=best?'A new mark in the sand. Can you beat it again?':'Every run makes you sharper. Take another shot.';$('overScreen').classList.remove('hidden');}
 function jump(){if(phase==='title'){startRun();return}if(phase!=='playing')return;if(jumpY<=.02){jumpV=JUMP;jumpY=.01;slideT=0;beep(620,.09,'triangle')}}
 function slide(){if(phase==='title'){startRun();return}if(phase!=='playing')return;slideT=SLIDE;beep(240,.08,'sine')}
-function collide(kind){if(kind==='coin'){coins++;score+=100*combo;combo=Math.min(8,combo+1);topCombo=Math.max(topCombo,combo);$('combo').textContent='✦ COMBO ×'+combo;$('combo').classList.add('on');showToast('RELIC +'+(100*combo));beep(760,.09,'sine');return}
+function collide(kind){if(kind==='coin'){coins++;combo=Math.min(8,combo+1);bonus+=100*combo;topCombo=Math.max(topCombo,combo);$('combo').textContent='✦ COMBO ×'+combo;$('combo').classList.add('on');showToast('RELIC +'+(100*combo));beep(760,.09,'sine');return}
  if(kind==='slide'){if(slideT>0.12){score+=25;return}gameOver();return}
- if(jumpY>.72){score+=20;return}gameOver();}
+ if(jumpY>.72){bonus+=20;return}gameOver();}
 function update(dt){
  if(phase==='playing'){
- elapsed+=dt;speed=Math.min(MAX,speed+dt*.19);distance+=speed*dt;score=Math.floor(distance*10)+coins*100;
+ elapsed+=dt;speed=Math.min(MAX,speed+dt*.19);distance+=speed*dt;score=Math.floor(distance*10)+bonus;
  jumpV-=GRAVITY*dt;jumpY=Math.max(0,jumpY+jumpV*dt);if(jumpY===0)jumpV=0;
  slideT=Math.max(0,slideT-dt);
  playerRig.position.y=jumpY+(slideT>0?-.12:0);player.scale.y=slideT>0?.55:1;player.position.y=slideT>0?-.35:0;
