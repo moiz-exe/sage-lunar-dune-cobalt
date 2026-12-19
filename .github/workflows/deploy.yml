@@ -36,9 +36,6 @@ jobs:
       - name: Build the original game for GitHub Pages
         run: npm run build:pages
 
-      - name: Publish standalone root index
-        run: cp index.html .output/public/index.html
-
       - name: Verify generated static site
         run: node scripts/verify-pages-output.mjs
 
