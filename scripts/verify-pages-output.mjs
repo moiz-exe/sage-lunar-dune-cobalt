@@ -10,14 +10,14 @@ if (!existsSync(indexPath) || statSync(indexPath).size === 0) {
 }
 
 const html = readFileSync(indexPath, "utf8");
-if (!/<script\\b/i.test(html)) {
+if (!/<script\b/i.test(html)) {
   throw new Error("The generated page does not reference a JavaScript entry point.");
 }
-if (!/<link\\b[^>]*\\brel=["']stylesheet["']/i.test(html)) {
+if (!/<link\b[^>]*\brel=["']stylesheet["']/i.test(html)) {
   throw new Error("The generated page does not reference a stylesheet.");
 }
 
-const references = [...html.matchAll(/\\b(?:src|href)=["']([^"']+)["']/gi)]
+const references = [...html.matchAll(/\b(?:src|href)=["']([^"']+)["']/gi)]
   .map((match) => match[1])
   .filter((value) => value && !/^(?:https?:|data:|mailto:|tel:|#|javascript:)/i.test(value));
 
@@ -36,7 +36,7 @@ for (const reference of references) {
     continue;
   }
 
-  relativePath = relativePath.replace(/^\\/+/, "");
+  relativePath = relativePath.replace(/^\/+/, "");
   const target = resolve(outputDir, relativePath || "index.html");
   if (target !== outputDir && !target.startsWith(outputDir + sep)) {
     missing.push(reference);
