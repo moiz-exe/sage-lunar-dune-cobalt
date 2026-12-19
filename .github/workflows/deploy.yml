@@ -39,6 +39,9 @@ jobs:
       - name: Verify generated static site
         run: node scripts/verify-pages-output.mjs
 
+      - name: Publish the new standalone 3D game homepage
+        run: cp index.html .output/public/index.html
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
