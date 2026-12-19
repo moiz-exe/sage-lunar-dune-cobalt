@@ -1,6 +1,6 @@
-# Endless Runner
+# Canyon Rush — Endless Runner
 
-A browser-based 3D endless runner set in a sunlit sandstone canyon. Jump over hazards, slide beneath stone arches, collect coins, build score combos, and beat your personal best.
+A fresh standalone 3D endless runner built from a clean `index.html`, set in a sunlit sandstone canyon. Jump over hazards, slide beneath stone arches, collect relics, build score combos, and beat your personal best. The original React/Three.js source remains in `src/`; GitHub Pages now publishes the new standalone experience from the root `index.html`.
 
 <p align="center">
   <strong>Play the original game:</strong><br />
@@ -14,7 +14,7 @@ A browser-based 3D endless runner set in a sunlit sandstone canyon. Jump over ha
 
 ## About the game
 
-This repository contains the original Endless Runner game. The GitHub Pages site and downloadable web ZIP are built from the same source code used by the main application.
+This repository now includes a rebuilt standalone browser game in the root `index.html`. It uses Three.js directly from a CDN and does not require a React app shell to run. The previous React/Three.js implementation remains in `src/` as a separate source reference.
 
 ### Features
 
@@ -22,7 +22,7 @@ This repository contains the original Endless Runner game. The GitHub Pages site
 - Endless obstacle patterns and increasing run speed
 - Jump and slide actions with responsive timing
 - Logs, rocks, cacti, stone arches, and collectible coins
-- Score, best score, streaks, and combo multiplier
+- Distance score, locally saved personal best, relic counter, and combo multiplier
 - Sound effects with a mute control
 - Keyboard, pointer, and mobile touch controls
 - Personal best and mute preference saved in browser local storage
@@ -48,14 +48,13 @@ The web ZIP is a static browser build; it is not an npm library or a Windows ins
 
 ## Run locally
 
-Use Node.js 22 or newer.
+Serve the repository root over HTTP (the game imports Three.js as an ES module):
 
 ```bash
-npm ci
-npm run dev
+npx serve .
 ```
 
-Open the local development URL shown by Vite.
+Open the local URL printed by the server. You can also use the existing Vite development setup for the original React source.
 
 ## Build
 
@@ -95,16 +94,14 @@ Every push to `main` automatically builds and deploys the game through GitHub Ac
 
 To enable it, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. Then check the [Pages workflow](https://github.com/moiz-exe/sage-lunar-dune-cobalt/actions/workflows/deploy.yml).
 
-The Pages build uses the repository base path `/sage-lunar-dune-cobalt/` and publishes `.output/public`. A dedicated verification script checks the generated HTML references and confirms that local static assets exist before deployment.
+The workflow keeps the existing project build and verification steps, then copies the standalone root `index.html` into `.output/public/index.html` before publishing. The game is self-contained apart from its Three.js and font CDN imports.
 
 ## Tech stack
 
-- React 19 and TypeScript
-- TanStack Start and TanStack Router
-- Vite
-- Three.js
-- Tailwind CSS v4
-- Nitro static preset for GitHub Pages
+- Standalone HTML, CSS, and JavaScript game
+- Three.js 0.160 via ES module CDN
+- WebGL renderer with shadows, fog, lighting, and procedural canyon geometry
+- Existing React 19 / TanStack / Vite source retained under `src/`
 
 ## Project structure
 
