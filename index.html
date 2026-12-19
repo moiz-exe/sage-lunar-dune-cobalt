@@ -110,7 +110,7 @@ function resume(){if(phase!=='paused')return;setPhase('playing');$('pauseScreen'
 function gameOver(){setPhase('over');beep(130,.32,'sawtooth',.045);if(score>best){best=score;try{localStorage.setItem(SAVE,String(best))}catch{}}
  $('best').textContent=fmt(best);$('finalScore').textContent=fmt(score);$('finalBest').textContent=fmt(best);$('finalCoins').textContent=coins;$('finalCombo').textContent='×'+topCombo;$('overEyebrow').textContent=score>=best?'Personal best achieved':'The canyon wins this time';$('resultMessage').textContent=score>=best?'A new mark in the sand. Can you beat it again?':'Every run makes you sharper. Take another shot.';$('overScreen').classList.remove('hidden');}
 function jump(){if(phase==='title'){startRun();return}if(phase!=='playing')return;if(jumpY<=.02){jumpV=JUMP;jumpY=.01;slideT=0;beep(620,.09,'triangle')}}
-function slide(){if(phase==='title'){startRun();return}if(phase!=='playing')return;if(jumpY<.28)return;slideT=SLIDE;beep(240,.08,'sine')}
+function slide(){if(phase==='title'){startRun();return}if(phase!=='playing')return;slideT=SLIDE;beep(240,.08,'sine')}
 function collide(kind){if(kind==='coin'){coins++;score+=100*combo;combo=Math.min(8,combo+1);topCombo=Math.max(topCombo,combo);$('combo').textContent='✦ COMBO ×'+combo;$('combo').classList.add('on');showToast('RELIC +'+(100*combo));beep(760,.09,'sine');return}
  if(kind==='slide'){if(slideT>0.12){score+=25;return}gameOver();return}
  if(jumpY>.72){score+=20;return}gameOver();}
