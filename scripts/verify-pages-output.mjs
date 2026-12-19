@@ -10,14 +10,16 @@ if (!existsSync(indexPath) || statSync(indexPath).size === 0) {
 }
 
 const html = readFileSync(indexPath, "utf8");
-for (const [label, pattern] of [
-  ["HTML document", /<!doctype html>/i],
-  ["Canvas game surface", /<canvas\\b/i],
-  ["Inline game script", /<script>[\\s\\S]*requestAnimationFrame[\\s\\S]*<\\/script>/i],
-  ["Game start control", /id=["']start["']/i],
-  ["Touch controls", /pointerdown|pointerup/i],
-]) {
-  if (!pattern.test(html)) throw new Error("The standalone homepage is missing: " + label);
+const required = [
+  ["HTML document", html.toLowerCase().includes("<!doctype html>")],
+  ["Canvas game surface", html.includes("<canvas")],
+  ["Inline game script", html.includes("<script>") && html.includes("requestAnimationFrame")],
+  ["Game start control", html.includes('id="start"')],
+  ["Touch controls", html.includes("pointerdown") || html.includes("pointerup")],
+];
+const missing = required.filter(([, present]) => !present).map(([label]) => label);
+if (missing.length) {
+  throw new Error("The standalone homepage is missing: " + missing.join(", "));
 }
 
 writeFileSync(join(outputDir, ".nojekyll"), "");
