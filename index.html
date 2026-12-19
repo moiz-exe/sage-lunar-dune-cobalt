@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101a22">
+<meta name="description" content="Run the canyon. Jump the hazards, slide beneath ancient arches, collect relics and chase your best distance.">
+<title>Canyon Rush — Endless Runner</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+:root{color-scheme:dark;--glass:rgba(12,20,26,.58);--line:rgba(255,255,255,.14);--gold:#ffc76b;--cream:#fff4df;--muted:#b7c1c4;--cyan:#8de3df}
+*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#101a22;color:var(--cream);font-family:'DM Sans',sans-serif}button{font:inherit;color:inherit;cursor:pointer}#game{position:fixed;inset:0;overflow:hidden;isolation:isolate;background:linear-gradient(#83b7c9,#e8b77c 58%,#9b5d36)}canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}.shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(8,16,23,.42),transparent 23%,transparent 67%,rgba(13,15,16,.42)),radial-gradient(ellipse at center,transparent 42%,rgba(10,18,23,.3) 100%)}
+.topbar{position:absolute;z-index:5;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:clamp(14px,2.4vw,28px) clamp(16px,4vw,52px);pointer-events:none}.brand{display:flex;align-items:center;gap:11px;text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:800;text-shadow:0 2px 16px #16242b}.brand-mark{width:34px;height:34px;border:1px solid rgba(255,255,255,.45);border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.13);backdrop-filter:blur(12px);font-family:'Space Grotesk';font-size:17px;color:var(--gold)}.top-actions{display:flex;gap:9px;pointer-events:auto}.icon-btn{width:42px;height:42px;border-radius:14px;border:1px solid var(--line);background:rgba(12,20,26,.36);backdrop-filter:blur(12px);display:grid;place-items:center;font-size:17px;transition:.2s}.icon-btn:hover{background:rgba(255,255,255,.16);transform:translateY(-1px)}
+.hud{position:absolute;z-index:4;top:clamp(76px,11vh,110px);left:clamp(16px,4vw,52px);right:clamp(16px,4vw,52px);display:flex;justify-content:space-between;opacity:0;transform:translateY(-8px);transition:.3s;pointer-events:none}.playing .hud{opacity:1;transform:none}.metric{min-width:110px}.metric small{display:block;text-transform:uppercase;letter-spacing:.2em;font-size:9px;font-weight:800;color:#f6e8d2;text-shadow:0 2px 8px #34251c}.metric strong{display:block;font:700 clamp(28px,4vw,42px)/1 'Space Grotesk';text-shadow:0 3px 18px rgba(0,0,0,.28);font-variant-numeric:tabular-nums}.metric.right{text-align:right}.combo{display:inline-block;margin-top:5px;padding:4px 9px;border-radius:99px;background:rgba(255,199,107,.2);border:1px solid rgba(255,199,107,.4);color:#ffe0a4;font-size:11px;font-weight:800;opacity:0}.combo.on{opacity:1}
+.panel-wrap{position:absolute;z-index:8;inset:0;display:grid;place-items:center;padding:22px;transition:opacity .35s,visibility .35s}.panel-wrap.hidden{opacity:0;visibility:hidden;pointer-events:none}.panel{width:min(520px,100%);padding:clamp(24px,4vw,42px);border-radius:26px;border:1px solid rgba(255,255,255,.2);background:linear-gradient(145deg,rgba(21,33,40,.88),rgba(17,25,29,.76));box-shadow:0 30px 100px rgba(0,0,0,.35),inset 0 1px rgba(255,255,255,.1);backdrop-filter:blur(24px);text-align:center}.eyebrow{color:var(--gold);font-size:10px;font-weight:800;letter-spacing:.28em;text-transform:uppercase}.title{margin:12px 0 10px;font:700 clamp(40px,8vw,68px)/.94 'Space Grotesk';letter-spacing:-.065em}.title span{color:var(--gold)}.subtitle{max-width:370px;margin:0 auto;color:#c1cbca;font-size:14px;line-height:1.65}.divider{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);margin:24px 0}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:23px}.feature{padding:12px 7px;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(255,255,255,.035)}.feature b{display:block;font:700 19px 'Space Grotesk';color:var(--gold)}.feature span{font-size:10px;color:#b8c3c4;letter-spacing:.08em;text-transform:uppercase}.primary{width:100%;border:0;border-radius:15px;padding:16px 20px;background:linear-gradient(135deg,#ffd58a,#e9a94e);color:#352315;font-weight:800;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 7px 0 #9c6535,0 15px 30px rgba(0,0,0,.2);transition:transform .15s,filter .15s}.primary:hover{filter:brightness(1.07);transform:translateY(-2px)}.primary:active{transform:translateY(4px);box-shadow:0 3px 0 #9c6535}.secondary{margin-top:11px;width:100%;padding:12px;border:1px solid rgba(255,255,255,.16);border-radius:13px;background:rgba(255,255,255,.06);font-weight:700}.help{margin-top:18px;color:#aebcbd;font-size:11px;line-height:1.8}.key{display:inline-grid;place-items:center;min-width:23px;height:22px;padding:0 5px;margin:0 2px;border:1px solid rgba(255,255,255,.22);border-radius:6px;background:rgba(255,255,255,.08);color:#fff;font-weight:800}
+.result-score{font:700 clamp(52px,10vw,76px)/1 'Space Grotesk';margin:10px 0;color:var(--gold);font-variant-numeric:tabular-nums}.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0}.result-grid div{padding:12px 6px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:13px}.result-grid small{display:block;color:#aebcbd;text-transform:uppercase;letter-spacing:.14em;font-size:9px}.result-grid b{display:block;margin-top:5px;font:700 21px 'Space Grotesk'}
+.controls{position:absolute;z-index:4;bottom:max(18px,env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:space-between;padding:0 clamp(16px,4vw,52px);opacity:0;transition:.3s;pointer-events:none}.playing .controls{opacity:1}.control{pointer-events:auto;width:74px;height:74px;border:1px solid rgba(255,255,255,.24);border-radius:22px;background:rgba(12,20,26,.4);backdrop-filter:blur(14px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;box-shadow:0 10px 30px rgba(0,0,0,.16);touch-action:manipulation}.control span{font-size:22px;line-height:1}.control small{font-size:9px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#e7e2d7}.control:active{transform:scale(.95);background:rgba(255,199,107,.24)}
+.toast{position:absolute;z-index:6;left:50%;top:22%;transform:translate(-50%,-8px);padding:9px 15px;border:1px solid rgba(255,255,255,.2);border-radius:99px;background:rgba(16,27,32,.7);backdrop-filter:blur(12px);font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--gold);opacity:0;transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+.footer-note{position:absolute;z-index:3;bottom:22px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,245,224,.65);white-space:nowrap;pointer-events:none}.playing .footer-note{opacity:0}
+@media(max-width:600px){.brand{font-size:9px}.brand-mark{width:30px;height:30px}.icon-btn{width:38px;height:38px}.panel{border-radius:22px}.title{font-size:48px}.subtitle{font-size:13px}.features{gap:6px}.feature{padding:10px 4px}.feature b{font-size:17px}.feature span{font-size:9px}.control{width:66px;height:66px;border-radius:19px}.metric strong{font-size:30px}}
+@media(orientation:landscape) and (max-height:520px){.panel{padding:18px 28px}.title{font-size:42px;margin:6px}.divider{margin:12px}.features{margin-bottom:12px}.help{margin-top:8px}.control{width:58px;height:58px}.hud{top:68px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="game">
+<canvas id="view" aria-label="3D canyon endless runner"></canvas><div class="shade"></div>
+<header class="topbar"><div class="brand"><div class="brand-mark">CR</div><span>Canyon Rush <span style="opacity:.5">/</span> Endless Run</span></div><div class="top-actions"><button class="icon-btn" id="sound" aria-label="Toggle sound" title="Sound">♪</button><button class="icon-btn" id="pause" aria-label="Pause game" title="Pause">Ⅱ</button></div></header>
+<div class="hud"><div class="metric"><small>Distance</small><strong id="score">00000</strong><span class="combo" id="combo">✦ COMBO ×2</span></div><div class="metric right"><small>Personal best</small><strong id="best">00000</strong></div></div>
+<div class="toast" id="toast">RELIC +100</div>
+<div class="panel-wrap" id="titleScreen"><section class="panel"><div class="eyebrow">A canyon survival run</div><h1 class="title">CANYON<br><span>RUSH.</span></h1><p class="subtitle">Ancient stone. Endless sand. One runner. Leap over fallen timber, duck beneath weathered arches and gather the lost relics.</p><div class="divider"></div><div class="features"><div class="feature"><b>01</b><span>Jump</span></div><div class="feature"><b>02</b><span>Slide</span></div><div class="feature"><b>∞</b><span>Survive</span></div></div><button class="primary" id="start">Start your run&nbsp; →</button><p class="help"><span class="key">SPACE</span> / <span class="key">↑</span> Jump &nbsp; <span class="key">↓</span> Slide &nbsp; <span class="key">P</span> Pause</p></section></div>
+<div class="panel-wrap hidden" id="pauseScreen"><section class="panel"><div class="eyebrow">Take a breath</div><h2 class="title">RUN <span>PAUSED</span></h2><p class="subtitle">The canyon can wait. Your run is safe.</p><div class="divider"></div><button class="primary" id="resume">Continue running</button><button class="secondary" id="restartPause">Restart run</button></section></div>
+<div class="panel-wrap hidden" id="overScreen"><section class="panel"><div class="eyebrow" id="overEyebrow">The canyon wins this time</div><h2 class="title">RUN <span>OVER.</span></h2><div class="result-score" id="finalScore">0</div><p class="subtitle" id="resultMessage">Every run makes you faster.</p><div class="result-grid"><div><small>Best</small><b id="finalBest">0</b></div><div><small>Relics</small><b id="finalCoins">0</b></div><div><small>Top combo</small><b id="finalCombo">×1</b></div></div><button class="primary" id="again">Run it back&nbsp; ↗</button><button class="secondary" id="home">Back to title</button></section></div>
+<div class="controls"><button class="control" id="slide"><span>⌄</span><small>Slide</small></button><button class="control" id="jump"><span>⌃</span><small>Jump</small></button></div>
+<div class="footer-note">A / D not needed · timing is everything</div>
+</div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+const $ = id => document.getElementById(id);
+const canvas = $('view'), root = $('game');
+let renderer, scene, camera, clock, player, playerRig, playerShadow;
+let phase='title', score=0, best=0, coins=0, combo=1, topCombo=1, speed=13, distance=0, spawnTimer=1.2, jumpY=0, jumpV=0, slideT=0, muted=false, soundCtx=null, lastFrame=0, elapsed=0;
+let obstacles=[], decor=[], dust=[], roadSegments=[], raf=0, hitFlash=0, toastTimer=0;
+const SAVE='canyon-rush-rebuild-v1', BASE=13, MAX=29, GRAVITY=25, JUMP=10.3, SLIDE=.72, PLAYER_Z=3.2;
+const mat=(color,rough=.85,metal=0)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});
+const materials={sand:mat(0xc78c58),sandLight:mat(0xe0ad75),rock:mat(0x8b6048),darkRock:mat(0x563d35),wood:mat(0x75472c),woodLight:mat(0xb17a45),leaf:mat(0x536447),leaf2:mat(0x75804e),gold:mat(0xffc35e,.34,.48),cloth:mat(0x315b61),skin:mat(0xc58b62),leather:mat(0x56382b),cream:mat(0xe7d3ae),shadow:new THREE.MeshBasicMaterial({color:0x392b24,transparent:true,opacity:.25})};
+function box(w,h,d,m,x=0,y=0,z=0){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;return o}
+function sphere(r,m,x=0,y=0,z=0,sx=1,sy=1,sz=1){const o=new THREE.Mesh(new THREE.SphereGeometry(r,14,10),m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;return o}
+function cylinder(rt,rb,h,m,x=0,y=0,z=0,seg=9){const o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),m);o.position.set(x,y,z);o.castShadow=true;return o}
+function group(parent,x=0,y=0,z=0){const g=new THREE.Group();g.position.set(x,y,z);parent.add(g);return g}
+function makePlayer(){
+ playerRig=group(scene,0,0,PLAYER_Z);player=group(playerRig);
+ player.add(sphere(.33,materials.cloth,0,1.13,0,.86,1.35,.68));
+ player.add(sphere(.24,materials.skin,0,1.65,0,1,1.08,.95));
+ player.add(sphere(.27,materials.leather,0,1.83,-.015,1.08,.36,1));
+ player.add(box(.12,.42,.15,materials.skin,-.25,1.08,.02));player.add(box(.12,.42,.15,materials.skin,.25,1.08,.02));
+ const scarf=box(.48,.11,.18,materials.gold,0,1.43,-.03);player.add(scarf);
+ const legs=group(player);player.userData.legs=legs;
+ player.userData.armL=group(player,-.34,1.32,0);player.userData.armR=group(player,.34,1.32,0);
+ player.userData.armL.add(box(.13,.47,.14,materials.skin,0,-.22,0));player.userData.armR.add(box(.13,.47,.14,materials.skin,0,-.22,0));
+ player.userData.legL=box(.16,.47,.18,materials.leather,-.14,.35,0);player.userData.legR=box(.16,.47,.18,materials.leather,.14,.35,0);player.add(player.userData.legL,player.userData.legR);
+ playerShadow=new THREE.Mesh(new THREE.CircleGeometry(.48,24),materials.shadow);playerShadow.rotation.x=-Math.PI/2;playerShadow.position.set(0,.015,PLAYER_Z);scene.add(playerShadow);
+}
+function makeCanyon(){
+ scene.background=new THREE.Color(0x9bc4cf);scene.fog=new THREE.Fog(0xcba077,35,112);
+ const hemi=new THREE.HemisphereLight(0xffe8c7,0x76503b,2.0);scene.add(hemi);
+ const sun=new THREE.DirectionalLight(0xffd8a1,3.1);sun.position.set(-13,24,8);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-18;sun.shadow.camera.right=18;sun.shadow.camera.top=24;sun.shadow.camera.bottom=-18;scene.add(sun);
+ const fill=new THREE.DirectionalLight(0x9bc9dc,1.0);fill.position.set(12,9,-20);scene.add(fill);
+ const floor=new THREE.Mesh(new THREE.PlaneGeometry(15,180),materials.sand);floor.rotation.x=-Math.PI/2;floor.position.set(0,-.12,-55);floor.receiveShadow=true;scene.add(floor);
+ for(let side of [-1,1]){
+  const wall= new THREE.Mesh(new THREE.BoxGeometry(12,22,180),materials.rock);wall.position.set(side*10,9,-55);wall.receiveShadow=true;scene.add(wall);
+  for(let i=0;i<14;i++){const x=side*(5.7+Math.random()*5),z=-Math.random()*125,y=2+Math.random()*10;const b=sphere(1.5+Math.random()*2,Math.random()>.5?materials.sandLight:materials.darkRock,x,y,z,1.2,2+Math.random()*2,1.8);scene.add(b);decor.push({obj:b,speed:.12+Math.random()*.15,far:true});}
+ }
+ // layered mesas and distant buttes
+ for(let i=0;i<18;i++){const side=i%2?1:-1;const m=group(scene,side*(7+Math.random()*7),0,-20-Math.random()*110);const h=5+Math.random()*13;const peak=sphere(1, i%3?materials.rock:materials.sandLight,0,h*.48,0,2.2,h,2.5);m.add(peak);decor.push({obj:m,speed:.08,far:true});}
+ // repeating track seams and scrub
+ for(let i=0;i<26;i++){const z=-i*6;const seam=box(8,.025,.06,materials.sandLight,0,-.095,z);scene.add(seam);roadSegments.push(seam);
+  for(let side of [-1,1]){const bush=group(scene,side*(4.5+Math.random()*2),0,z-Math.random()*3);for(let j=0;j<4;j++){const leaf=sphere(.35,materials.leaf, (Math.random()-.5)*.7,.25+Math.random()*.2,(Math.random()-.5)*.5,1.2,.7,1);bush.add(leaf)}scene.add(bush);decor.push({obj:bush,speed:1});}
+ }
+ // a few rock columns on skyline
+}
+function makeLog(){const g=group(scene);const body=cylinder(.38,.38,1.75,materials.wood,0,.39,0,12);body.rotation.z=Math.PI/2;g.add(body);for(let i=-1;i<=1;i+=2){const cap=cylinder(.29,.29,.03,materials.woodLight,i*.88,.39,0,12);cap.rotation.z=Math.PI/2;g.add(cap)}for(let i=0;i<5;i++){const ring=cylinder(.395,.395,.035,materials.woodLight,-.68+i*.34,.39,0,12);ring.rotation.z=Math.PI/2;g.add(ring)}g.userData.kind='jump';return g}
+function makeRock(){const g=group(scene);const a=sphere(.55,materials.rock,0,.48,0,1.15,.85,.9);a.rotation.z=.18;g.add(a);const b=sphere(.28,materials.sandLight,.24,.78,-.04,.9,.6,.8);g.add(b);g.userData.kind='jump';return g}
+function makeCactus(){const g=group(scene);g.add(cylinder(.18,.23,1.45,materials.leaf,0,.73,0,9));g.add(cylinder(.13,.13,.65,materials.leaf,.32,.72,0,8));g.add(cylinder(.13,.13,.48,materials.leaf,.32,1.0,0,8));g.add(cylinder(.13,.13,.55,materials.leaf,-.3,.86,0,8));g.add(cylinder(.13,.13,.42,materials.leaf,-.3,1.08,0,8));g.userData.kind='jump';return g}
+function makeArch(){const g=group(scene);const left=box(.45,1.65,.5,materials.sandLight,-1.05,.82,0),right=box(.45,1.65,.5,materials.sandLight,1.05,.82,0),top=box(2.55,.42,.62,materials.rock,0,1.72,0);g.add(left,right,top);for(let i=0;i<5;i++)g.add(box(.08,.28,.66,materials.sandLight,-.8+i*.4,1.72,.01));g.userData.kind='slide';return g}
+function makeCoin(){const g=group(scene);const c=new THREE.Mesh(new THREE.TorusGeometry(.25,.075,8,18),materials.gold);c.position.y=1.15;g.add(c);const core=sphere(.11,materials.gold,0,1.15,0);g.add(core);g.userData.kind='coin';return g}
+function spawn(kind,z=-75){const g=kind==='log'?makeLog():kind==='rock'?makeRock():kind==='cactus'?makeCactus():kind==='arch'?makeArch():makeCoin();g.position.z=z;g.position.x=0;scene.add(g);obstacles.push({obj:g,kind,passed:false,phase:Math.random()*6});}
+function spawnPattern(){const r=Math.random();if(r<.23)spawn('arch');else if(r<.48)spawn('log');else if(r<.72)spawn('rock');else if(r<.88)spawn('cactus');else {for(let i=0;i<4;i++)spawn('coin',-70-i*2.8)}spawnTimer=Math.max(.82,1.42-(speed-BASE)*.025)+Math.random()*.42;}
+function dustBurst(){for(let i=0;i<12;i++){const p=sphere(.045,materials.sandLight,0,0,0);p.position.set((Math.random()-.5)*.5,.1+Math.random()*.3,PLAYER_Z-.25);scene.add(p);dust.push({obj:p,vx:(Math.random()-.5)*2,vy:Math.random()*2,vz:Math.random()*-2,life:.45+Math.random()*.4});}}
+function init(){
+ renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
+ scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(43,innerWidth/innerHeight,.1,180);camera.position.set(0,5.4,12.8);camera.lookAt(0,1.15,-13);clock=new THREE.Clock();
+ makeCanyon();makePlayer();
+ // drifting clouds
+ for(let i=0;i<7;i++){const c=sphere(1, new THREE.MeshBasicMaterial({color:0xffe6c6,transparent:true,opacity:.16}), (Math.random()-.5)*30,12+Math.random()*7,-35-Math.random()*65,3+Math.random()*3,.55,.8);scene.add(c);decor.push({obj:c,speed:.06,far:true});}
+ try{best=Number(localStorage.getItem(SAVE)||0)||0;muted=localStorage.getItem(SAVE+':mute')==='1'}catch{}
+ $('best').textContent=fmt(best);syncSound();resize();window.addEventListener('resize',resize);document.addEventListener('visibilitychange',onVisibility);
+}
+function resize(){if(!renderer)return;renderer.setPixelRatio(Math.min(devicePixelRatio||1,innerWidth<700?1.35:1.7));renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}
+function fmt(n){return Math.floor(Math.max(0,n)).toString().padStart(5,'0')}
+function syncSound(){$('sound').textContent=muted?'×':'♪';$('sound').setAttribute('aria-label',muted?'Unmute sound':'Mute sound')}
+function beep(freq=440,dur=.08,type='sine',gain=.035){if(muted)return;try{soundCtx=soundCtx||new (window.AudioContext||window.webkitAudioContext)();if(soundCtx.state==='suspended')soundCtx.resume();const o=soundCtx.createOscillator(),g=soundCtx.createGain();o.type=type;o.frequency.setValueAtTime(freq,soundCtx.currentTime);g.gain.setValueAtTime(gain,soundCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,soundCtx.currentTime+dur);o.connect(g);g.connect(soundCtx.destination);o.start();o.stop(soundCtx.currentTime+dur)}catch{}}
+function showToast(text){$('toast').textContent=text;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),850)}
+function setPhase(p){phase=p;root.classList.toggle('playing',p==='playing')}
+function startRun(){if(phase==='playing')return;resetRun();setPhase('playing');$('titleScreen').classList.add('hidden');$('overScreen').classList.add('hidden');$('pauseScreen').classList.add('hidden');clock.getDelta();beep(520,.12,'triangle');}
+function resetRun(){for(const o of obstacles)scene.remove(o.obj);obstacles=[];for(const p of dust)scene.remove(p.obj);dust=[];score=0;coins=0;combo=1;topCombo=1;speed=BASE;distance=0;spawnTimer=1.05;jumpY=0;jumpV=0;slideT=0;elapsed=0;player.position.set(0,0,0);player.scale.set(1,1,1);playerRig.position.y=0;playerShadow.material.opacity=.25;$('score').textContent=fmt(0);$('combo').classList.remove('on')}
+function pause(){if(phase!=='playing')return;setPhase('paused');$('pauseScreen').classList.remove('hidden');}
+function resume(){if(phase!=='paused')return;setPhase('playing');$('pauseScreen').classList.add('hidden');clock.getDelta()}
+function gameOver(){setPhase('over');beep(130,.32,'sawtooth',.045);if(score>best){best=score;try{localStorage.setItem(SAVE,String(best))}catch{}}
+ $('best').textContent=fmt(best);$('finalScore').textContent=fmt(score);$('finalBest').textContent=fmt(best);$('finalCoins').textContent=coins;$('finalCombo').textContent='×'+topCombo;$('overEyebrow').textContent=score>=best?'Personal best achieved':'The canyon wins this time';$('resultMessage').textContent=score>=best?'A new mark in the sand. Can you beat it again?':'Every run makes you sharper. Take another shot.';$('overScreen').classList.remove('hidden');}
+function jump(){if(phase==='title'){startRun();return}if(phase!=='playing')return;if(jumpY<=.02){jumpV=JUMP;jumpY=.01;slideT=0;beep(620,.09,'triangle')}}
+function slide(){if(phase==='title'){startRun();return}if(phase!=='playing')return;if(jumpY<.28)return;slideT=SLIDE;beep(240,.08,'sine')}
+function collide(kind){if(kind==='coin'){coins++;score+=100*combo;combo=Math.min(8,combo+1);topCombo=Math.max(topCombo,combo);$('combo').textContent='✦ COMBO ×'+combo;$('combo').classList.add('on');showToast('RELIC +'+(100*combo));beep(760,.09,'sine');return}
+ if(kind==='slide'){if(slideT>0.12){score+=25;return}gameOver();return}
+ if(jumpY>.72){score+=20;return}gameOver();}
+function update(dt){
+ if(phase==='playing'){
+ elapsed+=dt;speed=Math.min(MAX,speed+dt*.19);distance+=speed*dt;score=Math.floor(distance*10)+coins*100;
+ jumpV-=GRAVITY*dt;jumpY=Math.max(0,jumpY+jumpV*dt);if(jumpY===0)jumpV=0;
+ slideT=Math.max(0,slideT-dt);
+ playerRig.position.y=jumpY+(slideT>0?-.12:0);player.scale.y=slideT>0?.55:1;player.position.y=slideT>0?-.35:0;
+ const run=elapsed*speed*.72;player.userData.legL.rotation.x=Math.sin(run)*.65*(jumpY===0?1:.25);player.userData.legR.rotation.x=-Math.sin(run)*.65*(jumpY===0?1:.25);player.userData.armL.rotation.x=-Math.sin(run)*.5;player.userData.armR.rotation.x=Math.sin(run)*.5;player.rotation.z=Math.sin(run*.5)*.035;
+ playerShadow.scale.setScalar(Math.max(.55,1-jumpY*.13));playerShadow.material.opacity=Math.max(.08,.25-jumpY*.045);
+ spawnTimer-=dt;if(spawnTimer<=0)spawnPattern();
+ for(let i=obstacles.length-1;i>=0;i--){const o=obstacles[i];o.obj.position.z+=speed*dt;if(o.kind==='coin')o.obj.rotation.y+=dt*2.5;
+  if(!o.passed&&o.obj.position.z>PLAYER_Z-.65&&o.obj.position.z<PLAYER_Z+.65){o.passed=true;collide(o.kind);if(phase!=='playing')break}
+  if(o.obj.position.z>PLAYER_Z+2){scene.remove(o.obj);obstacles.splice(i,1);if(o.kind!=='coin'){combo=1;$('combo').classList.remove('on')}}}
+ for(const d of decor){d.obj.position.z+=speed*dt*d.speed;if(d.obj.position.z>18)d.obj.position.z=-120-Math.random()*20}
+ for(const s of roadSegments){s.position.z+=speed*dt;if(s.position.z>15)s.position.z-=156}
+ for(let i=dust.length-1;i>=0;i--){const p=dust[i];p.life-=dt;p.obj.position.x+=p.vx*dt;p.obj.position.y+=p.vy*dt;p.obj.position.z+=p.vz*dt;p.vy-=4*dt;p.obj.scale.multiplyScalar(.985);if(p.life<=0){scene.remove(p.obj);dust.splice(i,1)}}
+ $('score').textContent=fmt(score);
+ }else if(phase==='title'){elapsed+=dt;player.position.y=Math.sin(elapsed*1.4)*.045;player.rotation.y=Math.sin(elapsed*.55)*.12;for(const d of decor){d.obj.position.z+=dt*1.1*d.speed;if(d.obj.position.z>18)d.obj.position.z=-120}}
+ const targetY=5.4+(jumpY*.08);camera.position.y+=(targetY-camera.position.y)*Math.min(1,dt*3);camera.position.x+=(Math.sin(elapsed*.22)*.14-camera.position.x)*dt*.5;camera.lookAt(0,1.1,-13);
+}
+function render(now){raf=requestAnimationFrame(render);const dt=Math.min(.045,(now-lastFrame)/1000||0);lastFrame=now;if(phase!=='paused')update(dt);renderer.render(scene,camera)}
+function onVisibility(){if(document.hidden&&phase==='playing')pause()}
+function inputKey(e){if(['Space','ArrowUp','ArrowDown'].includes(e.code))e.preventDefault();if(e.repeat)return;if(e.code==='Space'||e.code==='ArrowUp'||e.code==='KeyW')jump();else if(e.code==='ArrowDown'||e.code==='KeyS')slide();else if(e.code==='KeyP'||e.code==='Escape'){if(phase==='playing')pause();else if(phase==='paused')resume()}else if(e.code==='KeyR'&&phase==='over')startRun();else if(e.code==='Enter'&&(phase==='title'||phase==='over'))startRun()}
+let pointerStart=null;
+canvas.addEventListener('pointerdown',e=>{pointerStart={x:e.clientX,y:e.clientY};canvas.setPointerCapture?.(e.pointerId)});
+canvas.addEventListener('pointerup',e=>{if(!pointerStart)return;const dy=e.clientY-pointerStart.y,dx=e.clientX-pointerStart.x;pointerStart=null;if(phase==='title'){startRun();return}if(phase!=='playing')return;if(dy>35)slide();else if(dy< -25||Math.abs(dx)<45)jump()});
+$('start').addEventListener('click',startRun);$('again').addEventListener('click',startRun);$('resume').addEventListener('click',resume);$('pause').addEventListener('click',()=>phase==='playing'?pause():phase==='paused'?resume():null);$('restartPause').addEventListener('click',startRun);$('home').addEventListener('click',()=>{$('overScreen').classList.add('hidden');$('titleScreen').classList.remove('hidden');setPhase('title');resetRun()});$('jump').addEventListener('pointerdown',e=>{e.preventDefault();jump()});$('slide').addEventListener('pointerdown',e=>{e.preventDefault();slide()});$('sound').addEventListener('click',()=>{muted=!muted;try{localStorage.setItem(SAVE+':mute',muted?'1':'0')}catch{}syncSound();if(!muted)beep(520,.08)});
+try{init();setPhase('title');raf=requestAnimationFrame(render)}catch(err){console.error('Canyon Rush failed to initialize',err);document.querySelector('.panel').innerHTML='<div class="eyebrow">Graphics unavailable</div><h1 class="title">3D MODE<br><span>OFFLINE</span></h1><p class="subtitle">This browser could not start WebGL. Please enable hardware acceleration or try an updated browser.</p>'}
+window.addEventListener('keydown',inputKey,{passive:false});
+window.addEventListener('beforeunload',()=>{cancelAnimationFrame(raf);if(renderer)renderer.dispose()});
+</script>
+</body></html>
