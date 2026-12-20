@@ -108,7 +108,8 @@ function buildRunner(){
  const sh=new THREE.Mesh(new THREE.CircleGeometry(.48,24),mats.shadow);sh.rotation.x=-Math.PI/2;sh.position.set(0,.015,PLAYER_Z);scene.add(sh);runner.userData.shadow=sh;
 }
 function makeParticles(){const geo=new THREE.BufferGeometry();const pos=new Float32Array(120*3);for(let i=0;i<120;i++){pos[i*3]=(Math.random()-.5)*13;pos[i*3+1]=Math.random()*7;pos[i*3+2]=-Math.random()*95;}geo.setAttribute("position",new THREE.BufferAttribute(pos,3));const points=new THREE.Points(geo,new THREE.PointsMaterial({color:0xffe1b4,size:.075,transparent:true,opacity:.48}));scene.add(points);particles.push(points)}
-function retire(o){scene.remove(o.mesh);o.mesh.traverse(n=>{if(n.geometry)n.geometry.dispose();});o.active=false}\nfunction clearDynamic(){for(const o of objects)retire(o);objects=[]}
+function retire(o){scene.remove(o.mesh);o.mesh.traverse(n=>{if(n.geometry)n.geometry.dispose();});o.active=false}
+function clearDynamic(){for(const o of objects)retire(o);objects=[]}
 function makeHazard(kind,z){
  const g=group(scene,0,0,z);let w=1.25,h=.8;
  if(kind==="log"){const log=cylinder(g,.38,1.75,mats.wood,0,.38,0,12);log.rotation.z=Math.PI/2;for(let s of [-1,1]){const cap=cylinder(g,.29,.04,mats.wood2,s*.88,.38,0,12);cap.rotation.z=Math.PI/2;}w=1.6;h=.78;}
