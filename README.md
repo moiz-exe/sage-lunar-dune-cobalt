@@ -1,144 +1,128 @@
-# Canyon Rush — Endless Runner
-
-A fresh standalone 3D endless runner built from a clean `index.html`, set in a sunlit sandstone canyon. Jump over hazards, slide beneath stone arches, collect relics, build score combos, and beat your personal best. The original React/Three.js source remains in `src/`; GitHub Pages now publishes the new standalone experience from the root `index.html`.
+# CANYON RUSH — Beyond the Run
 
 <p align="center">
-  <strong>Play the original game:</strong><br />
-  <a href="https://moiz-exe.github.io/sage-lunar-dune-cobalt/">Endless Runner on GitHub Pages</a>
+  <img src="docs/screenshots/hero.svg" alt="Canyon Rush cinematic game artwork" width="100%" />
 </p>
 
 <p align="center">
-  <a href="https://github.com/moiz-exe/sage-lunar-dune-cobalt/actions/workflows/deploy.yml"><img alt="GitHub Pages deployment" src="https://github.com/moiz-exe/sage-lunar-dune-cobalt/actions/workflows/deploy.yml/badge.svg" /></a>
-  <a href="https://github.com/moiz-exe/sage-lunar-dune-cobalt/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/moiz-exe/sage-lunar-dune-cobalt?display_name=tag" /></a>
+  <strong>A cinematic, browser-based 3D endless runner.</strong><br/>
+  Explore four worlds. Master four modes. Chase the perfect run.
 </p>
 
-## About the game
+<p align="center">
+  <a href="https://moiz-exe.github.io/sage-lunar-dune-cobalt/"><strong>▶ PLAY CANYON RUSH</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/moiz-exe/sage-lunar-dune-cobalt/actions/workflows/deploy.yml"><img alt="GitHub Pages deployment" src="https://github.com/moiz-exe/sage-lunar-dune-cobalt/actions/workflows/deploy.yml/badge.svg"/></a>
+</p>
 
-This repository now includes a rebuilt standalone browser game in the root `index.html`. It uses Three.js directly from a CDN and does not require a React app shell to run. The previous React/Three.js implementation remains in `src/` as a separate source reference.
+## The experience
 
-### Features
+Canyon Rush is a full-screen 3D runner built for desktop and mobile browsers. The game combines a hand-built Three.js scene, atmospheric lighting, fog, shadowing, procedural scenery, responsive controls and a cinematic interface. It runs as a static site — no account, backend or installation required.
 
-- Real-time 3D canyon rendered with Three.js
-- Endless obstacle patterns and increasing run speed
-- Jump and slide actions with responsive timing
-- Logs, rocks, cacti, stone arches, and collectible coins
-- Distance score, locally saved personal best, relic counter, and combo multiplier
-- Sound effects with a mute control
-- Keyboard, pointer, and mobile touch controls
-- Personal best and mute preference saved in browser local storage
-- Responsive full-screen layout
+## Worlds
 
-## Play and download
+<p align="center">
+  <img src="docs/screenshots/worlds.svg" alt="Four selectable Canyon Rush worlds" width="100%"/>
+</p>
 
-- **Play online:** https://moiz-exe.github.io/sage-lunar-dune-cobalt/
-- **Download:** Open [GitHub Releases](https://github.com/moiz-exe/sage-lunar-dune-cobalt/releases) and download the `endless-runner-web-*.zip` asset.
-- **Web package:** Extract the ZIP and upload its contents to a static web host. For local testing, serve the extracted folder over HTTP (for example, `npx serve .`). Do not open the page using a `file://` URL.
+| World | Atmosphere |
+|---|---|
+| **Sunstone Canyon** | Warm sandstone cliffs, golden light and dusty trails |
+| **Emerald Oasis** | Cool green tones, lush canyon edges and soft daylight |
+| **Crimson Dusk** | Violet skies, red rock and a dramatic sunset |
+| **Lost Ruins** | Muted stone, ancient architecture and mysterious haze |
 
-The web ZIP is a static browser build; it is not an npm library or a Windows installer.
+## Game modes
+
+<p align="center">
+  <img src="docs/screenshots/modes.svg" alt="Canyon Rush game mode selection" width="100%"/>
+</p>
+
+- **Classic Run** — endless survival with steadily increasing speed.
+- **Time Attack** — score as much as possible before the 90-second timer expires.
+- **Zen Journey** — a relaxed exploration run where hazards cannot end your journey.
+- **Extreme** — faster pace, tighter reaction windows and a higher score multiplier.
+
+## Gameplay
+
+<p align="center">
+  <img src="docs/screenshots/gameplay.svg" alt="Canyon Rush runner gameplay visual preview" width="100%"/>
+</p>
+
+- Jump over fallen logs, boulders and cacti.
+- Slide under ancient stone arches.
+- Collect glowing relics to increase your score and combo.
+- Beat your locally saved personal best.
+- Pause, resume, restart or return to the world and mode selector.
 
 ## Controls
 
-| Action | Keyboard | Touch |
+| Action | Keyboard | Mobile |
 |---|---|---|
-| Start | `Space`, `Enter`, or `↑` | Tap the start prompt |
-| Jump | `Space`, `↑`, or `W` | Tap the game area or use **Jump** |
-| Slide | `↓` or `S` | Swipe down or use **Slide** |
-| Restart after a run | `Enter`, `Space`, or `R` | Tap **Run again** |
-| Mute / unmute | `M` or the sound button | Tap the sound button |
+| Start | `Space` / `Enter` | Tap **Start adventure** |
+| Jump | `Space`, `↑` or `W` | Swipe up or tap **Jump** |
+| Slide | `↓` or `S` | Swipe down or tap **Slide** |
+| Pause / resume | `P` / `Esc` | Pause button |
+| Sound | `M` | Sound button |
+
+## Technology
+
+- **Three.js 0.160** — real-time WebGL rendering.
+- **Vanilla JavaScript, HTML and CSS** — lightweight standalone game shell.
+- **Procedural 3D geometry** — player, canyon environment, obstacles and relics.
+- **ACES filmic tone mapping**, fog, directional lighting and soft shadows.
+- **LocalStorage** — personal best and sound preference on the current browser/device.
+- **GitHub Pages** — static hosting and automated deployment.
 
 ## Run locally
 
-Serve the repository root over HTTP (the game imports Three.js as an ES module):
+The game loads Three.js as an ES module, so serve the repository over HTTP instead of opening `index.html` directly with `file://`.
 
 ```bash
 npx serve .
 ```
 
-Open the local URL printed by the server. You can also use the existing Vite development setup for the original React source.
+Open the local URL printed by the server. A modern browser with WebGL and hardware acceleration enabled is recommended.
 
-## Build
+## Build and deployment
 
-### Standard application build
-
-```bash
-npm run build
-```
-
-This remains the existing Vercel/Nitro build. The Vercel deployment configuration and server middleware are kept separate from the static GitHub Pages build.
-
-### GitHub Pages / distributable web build
-
-```bash
-npm run build:pages
-node scripts/verify-pages-output.mjs
-```
-
-The static site is written to `.output/public`. The Pages workflow deploys this directory; the release workflow packages the same directory into a downloadable ZIP.
-
-## Releases
-
-Releases can be created in either of these ways:
-
-1. **Automatic:** push a semantic version tag such as `v1.0.0`. GitHub Actions builds the web package and creates a GitHub Release with the ZIP and SHA-256 checksum attached.
-2. **Manual:** open **Actions → Package and publish Endless Runner release → Run workflow**, enter a tag such as `v1.0.0`, and choose whether it is a prerelease.
-
-Each release includes:
-- `endless-runner-web-X.Y.Z.zip` — complete static game package
-- `endless-runner-web-X.Y.Z.zip.sha256` — checksum for integrity verification
-
-See [CHANGELOG.md](CHANGELOG.md) for release history and [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidance.
-
-## GitHub Pages deployment
-
-Every push to `main` automatically builds and deploys the game through GitHub Actions.
-
-To enable it, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. Then check the [Pages workflow](https://github.com/moiz-exe/sage-lunar-dune-cobalt/actions/workflows/deploy.yml).
-
-The workflow keeps the existing project build and verification steps, then copies the standalone root `index.html` into `.output/public/index.html` before publishing. The game is self-contained apart from its Three.js and font CDN imports.
-
-## Tech stack
-
-- Standalone HTML, CSS, and JavaScript game
-- Three.js 0.160 via ES module CDN
-- WebGL renderer with shadows, fog, lighting, and procedural canyon geometry
-- Existing React 19 / TanStack / Vite source retained under `src/`
+The GitHub Pages workflow deploys the root standalone experience when changes are pushed to `main`. The existing Vite application and source implementation under `src/` remain in the repository as a separate development reference.
 
 ## Project structure
 
 ```text
 .
-├── .github/
-│   └── workflows/
-│       ├── deploy.yml       # GitHub Pages deployment
-│       └── release.yml      # Web ZIP packaging and GitHub Releases
-├── public/                  # Public icons and static assets
-├── scripts/                 # Build helpers and platform integrations
-│   └── verify-pages-output.mjs
-├── server/                  # Existing server middleware for Vercel
-├── src/
-│   ├── assets/              # Game artwork
-│   ├── components/
-│   │   └── EndlessRunner.tsx
-│   ├── game/
-│   │   ├── audio.ts
-│   │   └── engine.ts        # Three.js gameplay engine
-│   ├── routes/
-│   │   ├── __root.tsx
-│   │   └── index.tsx
-│   ├── router.tsx
-│   └── styles.css
-├── CHANGELOG.md
-├── CONTRIBUTING.md
-├── package.json
-└── vite.config.ts
+├── index.html              # Standalone game and UI
+├── docs/
+│   └── screenshots/        # README visual previews (SVG)
+├── src/                    # Original React / Three.js source
+├── .github/workflows/      # Pages deployment and release workflows
+└── package.json
 ```
 
-## Hosting notes
+## Performance notes
 
-- **GitHub Pages** serves the static game build. It does not run server-side APIs, database services, or server-backed authentication.
-- The game stores personal bests and mute preference in the current browser using local storage. These values are device/browser-specific and are not synced between devices.
-- The existing Vercel/Nitro build remains available through `npm run build`. The Pages and release workflows use `npm run build:pages` and do not replace the Vercel deployment configuration.
+- Rendering resolution is capped on smaller screens to balance clarity and frame rate.
+- The scene uses lightweight procedural geometry rather than large external model downloads.
+- WebGL performance varies with browser, GPU, screen resolution and power settings.
+- Reduced browser/device performance can be improved by closing heavy tabs and enabling hardware acceleration.
+
+## Roadmap
+
+- [x] Rebuilt standalone game shell
+- [x] Four selectable visual worlds
+- [x] Four distinct run modes
+- [x] Mobile touch and keyboard controls
+- [x] Local personal-best persistence
+- [ ] Original character and environment model packs
+- [ ] More obstacle patterns, missions and unlockable cosmetics
+- [ ] Optional gamepad support and quality presets
+- [ ] Captured in-game screenshots from desktop and mobile QA sessions
+
+## Credits and licensing
+
+Three.js is loaded from jsDelivr. The current game scene is generated from original procedural geometry and does not bundle third-party 3D model packs. Check the upstream licenses before reusing or redistributing any third-party dependency or asset.
 
 ---
 
-Built with Three.js and a little canyon dust.
+<p align="center"><strong>Built with curiosity by <a href="https://github.com/moiz-exe">MOIZ-EXE</a>.</strong><br/>Run farther. Look closer. Keep exploring.</p>
