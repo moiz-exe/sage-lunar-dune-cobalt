@@ -24,18 +24,18 @@ try {
   });
 
   const profiles = [
-    { name: "phone-360", width: 360, height: 740, mobile: true },
-    { name: "phone-390", width: 390, height: 844, mobile: true },
-    { name: "tablet-768", width: 768, height: 1024, mobile: false },
-    { name: "tablet-1024", width: 1024, height: 768, mobile: false },
-    { name: "desktop-1440", width: 1440, height: 900, mobile: false },
+    { name: "phone-360", width: 360, height: 740, mobile: true, touch: true },
+    { name: "phone-390", width: 390, height: 844, mobile: true, touch: true },
+    { name: "tablet-768", width: 768, height: 1024, mobile: false, touch: true },
+    { name: "tablet-1024", width: 1024, height: 768, mobile: false, touch: true },
+    { name: "desktop-1440", width: 1440, height: 900, mobile: false, touch: false },
   ];
 
   for (const profile of profiles) {
     const context = await browser.newContext({
       viewport: { width: profile.width, height: profile.height },
       isMobile: profile.mobile,
-      hasTouch: profile.mobile,
+      hasTouch: profile.touch,
       deviceScaleFactor: profile.mobile ? 2 : 1,
     });
     const page = await context.newPage();
@@ -63,7 +63,7 @@ try {
       await page.locator("#slide").click();
     }
 
-    if (profile.mobile) await page.locator("#pause").click();
+    if (profile.touch) await page.locator("#pause").click();
     else await page.keyboard.press("p");
     await page.waitForFunction(() => window.__gameTest.getState().phase === "paused");
     const frozenScore = await page.evaluate(() => window.__gameTest.getState().score);
