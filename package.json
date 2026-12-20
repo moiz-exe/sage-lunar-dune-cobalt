@@ -20,7 +20,8 @@
     "test": "node --test 'scripts/**/*.test.mjs' && node --experimental-strip-types --test src/lib/app-data/app-data.test.ts src/lib/app-data/readiness-schedule.test.ts src/lib/auth/gate-identity.test.ts src/lib/auth/sign-in-gate.test.ts src/lib/preview-path-prefix.test.ts",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "install:nitro-pages": "npm install --no-save --package-lock=false nitro@npm:nitro-nightly@3.0.1-20261211-185427-d6198558"
+    "install:nitro-pages": "npm install --no-save --package-lock=false nitro@npm:nitro-nightly@3.0.1-20261211-185427-d6198558",
+    "test:game": "node scripts/game-browser-smoke.mjs"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.5.4",
