@@ -60,6 +60,8 @@ try {
     if (profile.touch) {
       const controlsDisplay = await page.locator(".controls").evaluate((el) => getComputedStyle(el).display);
       if (controlsDisplay === "none") throw new Error(`${profile.name}: touch controls are hidden`);
+      const pauseTarget = await page.locator("#pause").boundingBox();
+      if (!pauseTarget || pauseTarget.width < 44 || pauseTarget.height < 44) throw new Error(profile.name + ": pause tap target is smaller than 44px");
       await page.locator("#jump").click();
       await page.waitForFunction(() => window.__gameTest.getState().jumpY > 0);
       await page.locator("#slide").click();
