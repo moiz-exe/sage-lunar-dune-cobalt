@@ -34,9 +34,9 @@ try {
   for (const profile of profiles) {
     const context = await browser.newContext({
       viewport: { width: profile.width, height: profile.height },
-      isMobile: profile.mobile,
+      isMobile: profile.touch,
       hasTouch: profile.touch,
-      deviceScaleFactor: profile.mobile ? 2 : 1,
+      deviceScaleFactor: profile.touch ? 2 : 1,
     });
     const page = await context.newPage();
     const pageErrors = [];
