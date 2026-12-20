@@ -65,6 +65,18 @@ Canyon Rush is a full-screen 3D runner built for desktop and mobile browsers. Th
 | Pause / resume | `P` / `Esc` | Pause button |
 | Sound | `M` | Sound button |
 
+## Device compatibility
+
+The interface adapts to phone, tablet and desktop layouts, including portrait and landscape orientation.
+
+| Device class | Layout and controls |
+|---|---|
+| **Phones** | Compact selector cards, safe-area spacing, touch buttons and swipe gestures |
+| **Tablets** | Wider selection panels, larger touch targets and orientation-aware resizing |
+| **Desktop / laptop** | Expanded menu layout, keyboard controls and mouse-friendly interface |
+
+The renderer reduces antialiasing, shadow work and render resolution on smaller touch devices to help maintain smoother performance. It recalculates the canvas size when the window, orientation or mobile visual viewport changes. A modern browser with WebGL support is required; actual frame rates still depend on the device GPU and browser.
+
 ## Technology
 
 - **Three.js 0.160** — real-time WebGL rendering.
