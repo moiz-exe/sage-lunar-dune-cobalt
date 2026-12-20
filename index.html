@@ -140,7 +140,7 @@ function startGame(){
 }
 function pauseGame(){if(phase!=="playing")return;phase="paused";setScreen("pauseScreen");}
 function resumeGame(){if(phase!=="paused")return;phase="playing";setScreen(null);clock.getDelta()}
-function endGame(won=false){if(runEnded)return;runEnded=true;phase="over";app.classList.remove("playing");const n=Math.floor(score);if(n>best){best=n;try{localStorage.setItem(saveKey,JSON.stringify({best,muted}))}catch{}}
+function endGame(won=false){if(runEnded)return;runEnded=true;phase="over";app.classList.remove("playing");$("pause").style.display="none";const n=Math.floor(score);if(n>best){best=n;try{localStorage.setItem(saveKey,JSON.stringify({best,muted}))}catch{}}
  $("resultEyebrow").textContent=won?"Time attack complete":"Adventure summary";$("finalScore").textContent=n.toLocaleString();$("finalBest").textContent=best.toLocaleString();$("finalRelics").textContent=relics;$("finalCombo").textContent="×"+topCombo;$("resultCopy").textContent=won?"The clock ran out. Your score is locked in.":"Every run makes the next one stronger.";setScreen("overScreen");playSound(won?720:150,.22,"triangle");updateHud();}
 function jump(){if(phase!=="playing")return;if(jumpY<.02){jumpV=JUMP;playSound(610,.1)}}
 function slide(){if(phase!=="playing"||slideT>0)return;slideT=.72;playSound(240,.12,"triangle")}
@@ -151,6 +151,7 @@ function moveWorld(dt){
  for(const s of segments){s.position.z+=speed*dt;if(s.position.z>8)s.position.z-=180}
  for(const d of decor){if(d.far)continue;d.obj.position.z+=speed*dt*(d.speed||1);if(d.obj.position.z>12)d.obj.position.z-=180}
 }
+function awardSuccessfulDodge(){score+=35;combo=Math.min(9,combo+1);topCombo=Math.max(topCombo,combo)}
 function collisions(){
  for(const o of objects){if(o.resolved||Math.abs(o.z-PLAYER_Z)>.72)continue;
   if(o.kind==="coin"){o.resolved=true;retire(o);relics++;combo=Math.min(9,combo+1);topCombo=Math.max(topCombo,combo);score+=100*combo;toast("RELIC +"+(100*combo));playSound(740,.08);continue}
@@ -158,7 +159,7 @@ function collisions(){
   const low=jumpY>(o.kind==="arch"?.9:.75),sliding=slideT>0;
   const safe=o.kind==="arch"?sliding:low;
   if(!safe){endGame(false);return}
-  o.resolved=true;score+=35;combo=Math.min(9,combo+1);
+  o.resolved=true;awardSuccessfulDodge();
  }
 }
 function animateRunner(dt){
@@ -196,6 +197,7 @@ $("how").addEventListener("click",()=>alert("Jump: Space / ↑ / W or swipe up. 
 let pointer=null;canvas.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button!==0)return;pointer={x:e.clientX,y:e.clientY};if(canvas.setPointerCapture)try{canvas.setPointerCapture(e.pointerId)}catch{}});canvas.addEventListener("pointerup",e=>{if(!pointer||phase!=="playing"){pointer=null;return}const dx=e.clientX-pointer.x,dy=e.clientY-pointer.y;pointer=null;if(Math.abs(dy)>24){dy<0?jump():slide()}else if(Math.abs(dx)<28)jump()});canvas.addEventListener("pointercancel",()=>{pointer=null});
 window.addEventListener("keydown",e=>{if(["Space","ArrowUp","ArrowDown"].includes(e.code))e.preventDefault();if(e.repeat)return;if(phase==="menu"&&(e.code==="Space"||e.code==="Enter"))startGame();else if(phase==="over"&&(e.code==="Space"||e.code==="Enter"))startGame();else if(e.code==="KeyP"||e.code==="Escape"){phase==="playing"?pauseGame():phase==="paused"?resumeGame():null}else if(e.code==="KeyM")$("sound").click();else if(e.code==="Space"||e.code==="ArrowUp"||e.code==="KeyW")jump();else if(e.code==="ArrowDown"||e.code==="KeyS")slide()});
 $("sound").textContent=muted?"♪̸":"♪";
+if(new URLSearchParams(location.search).has("qa")){window.__gameTest=Object.freeze({getState:()=>({phase,score,combo,topCombo,best,relics}),awardDodge:()=>{if(phase!=="playing")throw new Error("Start a run before scoring test");awardSuccessfulDodge();updateHud()},endGame:()=>endGame(),start:startGame,pause:pauseGame,resume:resumeGame});}
 try{init()}catch(err){console.error(err);$("homeScreen").innerHTML='<section class="glass hero"><div class="eyebrow">Graphics unavailable</div><h1>WEBGL <span>ERROR</span></h1><p>Try the latest Chrome, Edge, Firefox or Safari with WebGL enabled. On desktop, enable hardware acceleration in browser settings. If the device is managed or very old, its graphics driver may not support this game.</p></section>'}
 </script>
 </body>
