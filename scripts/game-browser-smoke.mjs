@@ -106,6 +106,12 @@ try {
     }
     await page.evaluate(() => window.__gameTest.endGame());
     await page.waitForFunction(() => window.__gameTest.getState().phase === "over");
+    const finalState = await page.evaluate(() => ({
+      state: window.__gameTest.getState(),
+      comboLabel: document.querySelector("#finalCombo").textContent,
+    }));
+    if (finalState.state.best < 70) throw new Error(profile.name + ": personal best was not persisted on run end");
+    if (finalState.comboLabel !== "×3") throw new Error(profile.name + ": result screen best-combo label is incorrect");
     const pauseDisplay = await page.locator("#pause").evaluate((el) => getComputedStyle(el).display);
     if (pauseDisplay !== "none") throw new Error(`${profile.name}: pause control remains visible after run end`);
     if (pageErrors.length) throw new Error(`${profile.name}: browser errors: ${pageErrors.join("; ")}`);
