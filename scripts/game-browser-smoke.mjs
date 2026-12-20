@@ -95,11 +95,11 @@ try {
 
     await page.locator("#resume").click();
     await page.waitForFunction(() => window.__gameTest.getState().phase === "playing");
-    const before = await page.evaluate(() => window.__gameTest.getState());
-    await page.evaluate(() => { window.__gameTest.awardDodge(); window.__gameTest.awardDodge(); });
+    await page.evaluate(() => window.__gameTest.resetScoring());
+    const awards = await page.evaluate(() => [window.__gameTest.awardDodge(), window.__gameTest.awardDodge()]);
     const after = await page.evaluate(() => window.__gameTest.getState());
-    if (after.topCombo < 3 || after.combo < 3) throw new Error(`${profile.name}: best combo did not include successful dodges`);
-    if (after.score < before.score + 70) throw new Error(`${profile.name}: successful dodge score was not awarded`);
+    if (awards[0] !== 35 || awards[1] !== 35 || after.score !== 70) throw new Error(profile.name + ": expected two 35-point dodge awards, got " + JSON.stringify({ awards, score: after.score }));
+    if (after.topCombo !== 3 || after.combo !== 3) throw new Error(profile.name + ": best combo did not include successful dodges");
 
     if (profile.name === "desktop-1440") {
       await page.screenshot({ path: resolve(output, "desktop-gameplay.png"), fullPage: true });
