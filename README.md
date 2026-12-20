@@ -107,7 +107,7 @@ Open the local URL printed by the server. A modern browser with WebGL and hardwa
 
 ## Automated browser QA
 
-A Playwright smoke suite runs the standalone game in Chromium at **360×740, 390×844, 768×1024, 1024×768 and 1440×900**. It checks WebGL startup, horizontal overflow, touch controls, keyboard pause, pause/resume score freezing, successful-dodge combo scoring and pause-button cleanup after a run. The workflow uploads fresh desktop and phone screenshots as a 14-day artifact. This is automated Chromium coverage; it does not replace hands-on testing on physical iOS Safari and Android devices.
+A Playwright smoke suite runs the standalone game in Chromium at **360×740, 390×844, 844×390 (phone landscape), 768×1024, 1024×768 and 1440×900**. It checks WebGL startup, horizontal overflow, touch controls, keyboard pause, pause/resume score freezing, successful-dodge combo scoring, adaptive render-resolution caps, approximate frame-rate and draw-call reporting, and pause-button cleanup after a run. The workflow uploads fresh desktop and phone screenshots as a 14-day artifact. This is automated Chromium coverage; it does not replace hands-on testing on physical iOS Safari and Android devices.
 
 Run it locally after installing dependencies and Chromium:
 
