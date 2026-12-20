@@ -74,16 +74,6 @@ try {
 
     await page.waitForTimeout(250);
     const performance = await page.evaluate(() => window.__gameTest.getPerformance());
-    const fps = await page.evaluate(() => new Promise((resolve) => {
-      let frames = 0;
-      const started = window.performance.now();
-      function sample(now) {
-        frames += 1;
-        if (now - started >= 500) resolve(Math.round((frames * 1000) / (now - started)));
-        else requestAnimationFrame(sample);
-      }
-      requestAnimationFrame(sample);
-    }));
     const pixelCap = profile.width < 480 ? 1.15 : profile.width < 900 ? 1.35 : 1.75;
     if (performance.pixelRatio > pixelCap + 0.01) throw new Error(profile.name + ": render pixel ratio exceeded device cap");
 
@@ -121,7 +111,7 @@ try {
     if (profile.name === "phone-390") {
       await page.screenshot({ path: resolve(output, "phone-game-over.png"), fullPage: true });
     }
-    console.log("PASS " + profile.name + ": layout, WebGL, input, pause/resume, scoring, end UI | DPR " + performance.pixelRatio.toFixed(2) + " | approx FPS " + fps + " | draw calls " + performance.drawCalls + " | triangles " + performance.triangles);
+    console.log("PASS " + profile.name + ": layout, WebGL, input, pause/resume, scoring, end UI | DPR " + performance.pixelRatio.toFixed(2) + " | draw calls " + performance.drawCalls + " | triangles " + performance.triangles);
     await context.close();
   }
 } finally {
