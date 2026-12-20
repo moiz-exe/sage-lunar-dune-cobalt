@@ -1,115 +1,140 @@
-# CANYON RUSH — Beyond the Run
+# Canyon Rush — Beyond the Run
 
 <p align="center">
-  <img src="screenshots/title-768.png" alt="Canyon Rush title screen captured in the browser" width="100%" />
+  <img src="screenshots/title-768.png" alt="Canyon Rush title screen" width="100%" />
 </p>
 
 <p align="center">
-  <strong>A cinematic, browser-based 3D endless runner.</strong><br/>
-  Explore four worlds. Master four modes. Chase the perfect run.
+  <strong>A cinematic 3D endless runner that plays right in your browser.</strong><br />
+  Four worlds · Four game modes · Desktop, tablet and mobile controls
 </p>
 
 <p align="center">
   <a href="https://moiz-exe.github.io/sage-lunar-dune-cobalt/"><strong>▶ PLAY CANYON RUSH</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/moiz-exe/sage-lunar-dune-cobalt/actions/workflows/deploy.yml"><img alt="GitHub Pages deployment" src="https://github.com/moiz-exe/sage-lunar-dune-cobalt/actions/workflows/deploy.yml/badge.svg"/></a>
+  <a href="https://github.com/moiz-exe/sage-lunar-dune-cobalt/actions/workflows/deploy.yml"><img src="https://github.com/moiz-exe/sage-lunar-dune-cobalt/actions/workflows/deploy.yml/badge.svg" alt="GitHub Pages deployment status" /></a>
+  <a href="https://github.com/moiz-exe/sage-lunar-dune-cobalt/actions/workflows/game-qa.yml"><img src="https://github.com/moiz-exe/sage-lunar-dune-cobalt/actions/workflows/game-qa.yml/badge.svg" alt="Browser QA status" /></a>
 </p>
 
-## The experience
+---
 
-Canyon Rush is a full-screen 3D runner built for desktop and mobile browsers. The game combines a hand-built Three.js scene, atmospheric lighting, fog, shadowing, procedural scenery, responsive controls and a cinematic interface. It runs as a static site — no account, backend or installation required.
+## About the game
 
-## Worlds
+**Canyon Rush** is a browser-based 3D endless runner built with Three.js. Choose a world and a game mode, dodge obstacles, collect relics and try to beat your personal best.
+
+The game is designed to run as a static web experience. You can play without installing an app or creating an account. A modern browser with WebGL support is required.
+
+## Explore four worlds
 
 <p align="center">
-  <img src="screenshots/title-overlay.png" alt="Canyon Rush world and mode selection screen" width="100%"/>
+  <img src="screenshots/title-overlay.png" alt="Canyon Rush world selection" width="100%" />
 </p>
 
-| World | Atmosphere |
-|---|---|
-| **Sunstone Canyon** | Warm sandstone cliffs, golden light and dusty trails |
-| **Emerald Oasis** | Cool green tones, lush canyon edges and soft daylight |
-| **Crimson Dusk** | Violet skies, red rock and a dramatic sunset |
-| **Lost Ruins** | Muted stone, ancient architecture and mysterious haze |
+| World | Environment |
+| --- | --- |
+| **Sunstone Canyon** | Sandstone cliffs, warm light and dusty trails |
+| **Emerald Oasis** | Green canyon scenery and softer daylight |
+| **Crimson Dusk** | Red rock formations and dramatic sunset tones |
+| **Lost Ruins** | Ancient stone structures and atmospheric haze |
 
-## Game modes
+## Choose your run
 
 <p align="center">
-  <img src="screenshots/title-diff.png" alt="Canyon Rush game mode selection captured in the browser" width="100%"/>
+  <img src="screenshots/title-diff.png" alt="Canyon Rush game mode selection" width="100%" />
 </p>
 
-- **Classic Run** — endless survival with steadily increasing speed.
-- **Time Attack** — score as much as possible before the 90-second timer expires.
-- **Zen Journey** — a relaxed exploration run where hazards cannot end your journey.
-- **Extreme** — faster pace, tighter reaction windows and a higher score multiplier.
+- **Classic Run** — survive as the run gets progressively faster.
+- **Time Attack** — chase the highest score against a 90-second timer.
+- **Zen Journey** — explore at a relaxed pace without hazards ending the run.
+- **Extreme** — take on a faster, more demanding challenge with a higher score multiplier.
 
 ## Gameplay
 
 <p align="center">
-  <img src="screenshots/play-run.png" alt="Canyon Rush live gameplay captured in the browser" width="100%"/>
+  <img src="screenshots/play-run.png" alt="Canyon Rush gameplay" width="100%" />
 </p>
 
-- Jump over fallen logs, boulders and cacti.
-- Slide under ancient stone arches.
-- Collect glowing relics to increase your score and combo.
-- Beat your locally saved personal best.
-- Pause, resume, restart or return to the world and mode selector.
-
-## Real gameplay captures
-
-These are in-game captures rather than concept illustrations. The automated browser workflow also produces fresh desktop gameplay and phone game-over screenshots as downloadable CI artifacts for each run.
+- Jump over obstacles such as fallen logs, boulders and cacti.
+- Slide beneath overhead hazards and stone structures.
+- Collect glowing relics to build your score.
+- Increase your combo with successful dodges.
+- Track your personal best in the current browser.
+- Pause, resume, restart or return to the game selector.
 
 <p align="center">
-  <img src="screenshots/play-obstacle.png" alt="Canyon Rush obstacle gameplay screenshot" width="49%" />
-  <img src="screenshots/game-over.png" alt="Canyon Rush game over screen screenshot" width="49%" />
+  <img src="screenshots/play-obstacle.png" alt="Dodging an obstacle during a Canyon Rush run" width="49%" />
+  <img src="screenshots/game-over.png" alt="Canyon Rush run results screen" width="49%" />
 </p>
 
 ## Controls
 
-| Action | Keyboard | Mobile |
-|---|---|---|
-| Start | `Space` / `Enter` | Tap **Start adventure** |
+| Action | Keyboard | Touch |
+| --- | --- | --- |
+| Start | `Space` or `Enter` | Tap **Start adventure** |
 | Jump | `Space`, `↑` or `W` | Swipe up or tap **Jump** |
 | Slide | `↓` or `S` | Swipe down or tap **Slide** |
-| Pause / resume | `P` / `Esc` | Pause button |
-| Sound | `M` | Sound button |
+| Pause / resume | `P` or `Esc` | Tap the pause control |
+| Sound | `M` | Tap the sound control |
 
-## Device compatibility
+## Built for different screens
 
-The interface adapts to phone, tablet and desktop layouts, including portrait and landscape orientation.
+The interface and renderer adapt to different screen sizes and input types.
 
-| Device class | Layout and controls |
-|---|---|
-| **Phones** | Compact selector cards, safe-area spacing, touch buttons and swipe gestures |
-| **Tablets** | Wider selection panels, larger touch targets and orientation-aware resizing |
-| **Desktop / laptop** | Expanded menu layout, keyboard controls and mouse-friendly interface |
+| Device | Experience |
+| --- | --- |
+| **Phones** | Portrait and landscape layouts, swipe gestures, touch buttons and safe-area spacing |
+| **Tablets** | Responsive panels, touch-friendly controls and orientation-aware resizing |
+| **Desktop / laptop** | Expanded layout, keyboard controls and mouse-friendly menus |
 
-The renderer reduces antialiasing, shadow work and render resolution on smaller touch devices to help maintain smoother performance. It recalculates the canvas size when the window, orientation or mobile visual viewport changes. A modern browser with WebGL support is required; actual frame rates still depend on the device GPU and browser.
+On smaller and touch-first devices, the game uses lower rendering-cost settings to reduce GPU load. The canvas responds to viewport and orientation changes. Actual performance varies by browser, graphics hardware, power mode and device temperature.
 
 ## Technology
 
-- **Three.js 0.160** — real-time WebGL rendering.
-- **Vanilla JavaScript, HTML and CSS** — lightweight standalone game shell.
-- **Procedural 3D geometry** — player, canyon environment, obstacles and relics.
-- **ACES filmic tone mapping**, fog, directional lighting and soft shadows.
-- **LocalStorage** — personal best and sound preference on the current browser/device.
-- **GitHub Pages** — static hosting and automated deployment.
+- **Three.js / WebGL** — real-time 3D rendering.
+- **HTML, CSS and JavaScript** — game interface and interaction.
+- **Procedural geometry** — game character, environment and gameplay objects.
+- **Lighting, fog and tone mapping** — atmosphere and visual depth.
+- **LocalStorage** — saves local game preferences and personal-best data.
+- **GitHub Pages** — static web hosting.
 
-## Run locally
+## Play locally
 
-The game loads Three.js as an ES module, so serve the repository over HTTP instead of opening `index.html` directly with `file://`.
+You need Node.js and npm.
 
 ```bash
+git clone https://github.com/moiz-exe/sage-lunar-dune-cobalt.git
+cd sage-lunar-dune-cobalt
 npx serve .
 ```
 
-Open the local URL printed by the server. A modern browser with WebGL and hardware acceleration enabled is recommended.
+Open the local URL shown by the server. Serve the project over HTTP; opening `index.html` directly with a `file://` URL may prevent browser modules from loading.
 
-## Automated browser QA
+## Automated browser testing
 
-A Playwright smoke suite runs the standalone game in Chromium at **360×740, 390×844, 844×390 (phone landscape), 768×1024, 1024×768 and 1440×900**. It checks WebGL startup, horizontal overflow, touch controls, keyboard pause, pause/resume score freezing, successful-dodge combo scoring, adaptive render-resolution caps, renderer pixel-ratio, draw-call and triangle reporting, and pause-button cleanup after a run. The workflow uploads fresh desktop and phone screenshots as a 14-day artifact. This is automated Chromium coverage; it does not replace hands-on testing on physical iOS Safari and Android devices.
+The Playwright smoke suite is designed to check the standalone game in Chromium at these viewport sizes:
 
-Run it locally after installing dependencies and Chromium:
+| Profile | Viewport |
+| --- | ---: |
+| Small phone | 360 × 740 |
+| Phone | 390 × 844 |
+| Phone landscape | 844 × 390 |
+| Tablet portrait | 768 × 1024 |
+| Tablet landscape | 1024 × 768 |
+| Desktop | 1440 × 900 |
+
+The checks cover:
+
+- WebGL startup and initial game state.
+- Horizontal overflow and responsive layout.
+- Touch controls and minimum pause-button tap target.
+- Keyboard jump and slide input.
+- Pause/resume and score freezing while paused.
+- Dodge score and best-combo updates.
+- Personal-best persistence and end-screen state.
+- Adaptive render pixel-ratio limits and renderer diagnostics.
+- Browser page errors.
+
+Run the suite locally:
 
 ```bash
 npm ci
@@ -117,45 +142,54 @@ npx playwright install chromium
 npm run test:game
 ```
 
-## Build and deployment
+The GitHub Actions workflow uploads its generated browser screenshots as a downloadable artifact. Chromium automation is useful for repeatable regression checks, but it does **not** certify every real device. Physical testing on iOS Safari, Android Chrome and representative tablets is still recommended.
 
-The GitHub Pages workflow deploys the root standalone experience when changes are pushed to `main`. The existing Vite application and source implementation under `src/` remain in the repository as a separate development reference.
+## Deployment
 
-## Project structure
+The GitHub Pages workflow builds and deploys the site when changes are pushed to `main`, or when the workflow is started manually.
+
+- **Live game:** https://moiz-exe.github.io/sage-lunar-dune-cobalt/
+- **Deployment workflow:** [GitHub Actions](https://github.com/moiz-exe/sage-lunar-dune-cobalt/actions/workflows/deploy.yml)
+- **Browser QA workflow:** [GitHub Actions](https://github.com/moiz-exe/sage-lunar-dune-cobalt/actions/workflows/game-qa.yml)
+
+## Repository layout
 
 ```text
 .
-├── index.html              # Standalone game and UI
-├── docs/
-│   └── screenshots/        # README visual previews (SVG)
-├── src/                    # Original React / Three.js source
-├── .github/workflows/      # Pages deployment and release workflows
-└── package.json
+├── index.html                       # Standalone browser game
+├── screenshots/                     # README gameplay screenshots
+├── docs/screenshots/                 # SVG preview artwork
+├── scripts/
+│   └── game-browser-smoke.mjs        # Playwright gameplay smoke tests
+├── src/                              # React / Three.js application source
+├── .github/workflows/
+│   ├── deploy.yml                    # GitHub Pages build and deployment
+│   └── game-qa.yml                   # Automated browser QA
+├── package.json
+└── package-lock.json
 ```
-
-## Performance notes
-
-- Rendering resolution is capped on smaller screens to balance clarity and frame rate.
-- The scene uses lightweight procedural geometry rather than large external model downloads.
-- WebGL performance varies with browser, GPU, screen resolution and power settings.
-- Reduced browser/device performance can be improved by closing heavy tabs and enabling hardware acceleration.
 
 ## Roadmap
 
-- [x] Rebuilt standalone game shell
-- [x] Four selectable visual worlds
-- [x] Four distinct run modes
-- [x] Mobile touch and keyboard controls
-- [x] Local personal-best persistence
-- [ ] Original character and environment model packs
-- [ ] More obstacle patterns, missions and unlockable cosmetics
-- [ ] Optional gamepad support and quality presets
-- [ ] Captured in-game screenshots from desktop and mobile QA sessions
+- [x] Browser-based 3D runner
+- [x] Four selectable worlds
+- [x] Four game modes
+- [x] Keyboard, touch and swipe controls
+- [x] Responsive phone, tablet and desktop layouts
+- [x] Local personal-best tracking
+- [x] Automated Chromium smoke-test workflow
+- [ ] Complete hands-on testing on physical iOS and Android devices
+- [ ] Additional obstacle patterns, missions and unlockable cosmetics
+- [ ] Optional gamepad support and graphics-quality presets
+- [ ] Expanded character and environment assets
 
 ## Credits and licensing
 
-Three.js is loaded from jsDelivr. The current game scene is generated from original procedural geometry and does not bundle third-party 3D model packs. Check the upstream licenses before reusing or redistributing any third-party dependency or asset.
+The game uses Three.js for 3D rendering. Review the license terms of third-party libraries and assets before redistributing modified versions. The current standalone scene uses procedural geometry rather than a bundled pack of external 3D models.
 
 ---
 
-<p align="center"><strong>Built with curiosity by <a href="https://github.com/moiz-exe">MOIZ-EXE</a>.</strong><br/>Run farther. Look closer. Keep exploring.</p>
+<p align="center">
+  <strong>Built with curiosity by <a href="https://github.com/moiz-exe">MOIZ-EXE</a>.</strong><br />
+  <em>Run farther. Look closer. Keep exploring.</em>
+</p>
