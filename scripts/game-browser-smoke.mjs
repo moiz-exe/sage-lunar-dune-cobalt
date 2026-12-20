@@ -26,6 +26,7 @@ try {
   const profiles = [
     { name: "phone-360", width: 360, height: 740, mobile: true, touch: true },
     { name: "phone-390", width: 390, height: 844, mobile: true, touch: true },
+    { name: "phone-landscape-844", width: 844, height: 390, mobile: true, touch: true },
     { name: "tablet-768", width: 768, height: 1024, mobile: false, touch: true },
     { name: "tablet-1024", width: 1024, height: 768, mobile: false, touch: true },
     { name: "desktop-1440", width: 1440, height: 900, mobile: false, touch: false },
@@ -60,8 +61,19 @@ try {
       const controlsDisplay = await page.locator(".controls").evaluate((el) => getComputedStyle(el).display);
       if (controlsDisplay === "none") throw new Error(`${profile.name}: touch controls are hidden`);
       await page.locator("#jump").click();
+      await page.waitForFunction(() => window.__gameTest.getState().jumpY > 0);
       await page.locator("#slide").click();
+    } else {
+      await page.keyboard.press("Space");
+      await page.waitForFunction(() => window.__gameTest.getState().jumpY > 0);
+      await page.keyboard.press("ArrowDown");
     }
+    await page.waitForFunction(() => window.__gameTest.getState().slideT > 0);
+
+    await page.waitForTimeout(250);
+    const performance = await page.evaluate(() => window.__gameTest.getPerformance());
+    const pixelCap = profile.width < 480 ? 1.15 : profile.width < 900 ? 1.35 : 1.75;
+    if (performance.pixelRatio > pixelCap + 0.01) throw new Error(profile.name + ": render pixel ratio exceeded device cap");
 
     if (profile.touch) await page.locator("#pause").click();
     else await page.keyboard.press("p");
@@ -91,7 +103,7 @@ try {
     if (profile.name === "phone-390") {
       await page.screenshot({ path: resolve(output, "phone-game-over.png"), fullPage: true });
     }
-    console.log(`PASS ${profile.name}: layout, WebGL, controls, pause/resume, scoring, run-end UI`);
+    console.log("PASS " + profile.name + ": layout, WebGL, input, pause/resume, scoring, end UI | DPR " + performance.pixelRatio.toFixed(2) + " | draw calls " + performance.drawCalls + " | triangles " + performance.triangles);
     await context.close();
   }
 } finally {
