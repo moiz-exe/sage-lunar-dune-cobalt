@@ -1,7 +1,7 @@
 # CANYON RUSH — Beyond the Run
 
 <p align="center">
-  <img src="docs/screenshots/hero.svg" alt="Canyon Rush cinematic game artwork" width="100%" />
+  <img src="screenshots/title-768.png" alt="Canyon Rush title screen captured in the browser" width="100%" />
 </p>
 
 <p align="center">
@@ -22,7 +22,7 @@ Canyon Rush is a full-screen 3D runner built for desktop and mobile browsers. Th
 ## Worlds
 
 <p align="center">
-  <img src="docs/screenshots/worlds.svg" alt="Four selectable Canyon Rush worlds" width="100%"/>
+  <img src="screenshots/title-overlay.png" alt="Canyon Rush world and mode selection screen" width="100%"/>
 </p>
 
 | World | Atmosphere |
@@ -35,7 +35,7 @@ Canyon Rush is a full-screen 3D runner built for desktop and mobile browsers. Th
 ## Game modes
 
 <p align="center">
-  <img src="docs/screenshots/modes.svg" alt="Canyon Rush game mode selection" width="100%"/>
+  <img src="screenshots/title-diff.png" alt="Canyon Rush game mode selection captured in the browser" width="100%"/>
 </p>
 
 - **Classic Run** — endless survival with steadily increasing speed.
@@ -46,7 +46,7 @@ Canyon Rush is a full-screen 3D runner built for desktop and mobile browsers. Th
 ## Gameplay
 
 <p align="center">
-  <img src="docs/screenshots/gameplay.svg" alt="Canyon Rush runner gameplay visual preview" width="100%"/>
+  <img src="screenshots/play-run.png" alt="Canyon Rush live gameplay captured in the browser" width="100%"/>
 </p>
 
 - Jump over fallen logs, boulders and cacti.
@@ -54,6 +54,15 @@ Canyon Rush is a full-screen 3D runner built for desktop and mobile browsers. Th
 - Collect glowing relics to increase your score and combo.
 - Beat your locally saved personal best.
 - Pause, resume, restart or return to the world and mode selector.
+
+## Real gameplay captures
+
+These are in-game captures rather than concept illustrations. The automated browser workflow also produces fresh desktop gameplay and phone game-over screenshots as downloadable CI artifacts for each run.
+
+<p align="center">
+  <img src="screenshots/play-obstacle.png" alt="Canyon Rush obstacle gameplay screenshot" width="49%" />
+  <img src="screenshots/game-over.png" alt="Canyon Rush game over screen screenshot" width="49%" />
+</p>
 
 ## Controls
 
@@ -95,6 +104,18 @@ npx serve .
 ```
 
 Open the local URL printed by the server. A modern browser with WebGL and hardware acceleration enabled is recommended.
+
+## Automated browser QA
+
+A Playwright smoke suite runs the standalone game in Chromium at **360×740, 390×844, 768×1024, 1024×768 and 1440×900**. It checks WebGL startup, horizontal overflow, touch controls, keyboard pause, pause/resume score freezing, successful-dodge combo scoring and pause-button cleanup after a run. The workflow uploads fresh desktop and phone screenshots as a 14-day artifact. This is automated Chromium coverage; it does not replace hands-on testing on physical iOS Safari and Android devices.
+
+Run it locally after installing dependencies and Chromium:
+
+```bash
+npm ci
+npx playwright install chromium
+npm run test:game
+```
 
 ## Build and deployment
 
